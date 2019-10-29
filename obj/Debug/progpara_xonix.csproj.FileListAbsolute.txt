@@ -1,0 +1,10 @@
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\bin\Debug\progpara_xonix.exe.config
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\bin\Debug\progpara_xonix.exe
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\bin\Debug\progpara_xonix.pdb
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\obj\Debug\progpara_xonix.csprojAssemblyReference.cache
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\obj\Debug\progpara_xonix.Properties.Resources.resources
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\obj\Debug\progpara_xonix.csproj.GenerateResource.cache
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\obj\Debug\progpara_xonix.exe
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\obj\Debug\progpara_xonix.pdb
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\obj\Debug\progpara_xonix.MainMenu.resources
+C:\Users\Chon\Source\Repos\Goldfels\progpara_xonix\progpara_xonix\obj\Debug\progpara_xonix.StartGame.resources
