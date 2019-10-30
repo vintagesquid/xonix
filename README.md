@@ -1,5 +1,5 @@
 # Mielőtt
-IDE: Visual Studio 2019
+IDE: Visual Studio 2019                      
 Settings: https://github.com/Goldfels/progpara_xonix/blob/master/Visual_Studio_2019_common_settings.vssettings
 
 # Xonix
