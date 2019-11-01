@@ -54,6 +54,7 @@
       <DependentUpon>Credits.cs</DependentUpon>
     </Compile>
     <Compile Include="EnemyAnt.cs" />
+    <Compile Include="Grid.cs" />
     <Compile Include="MainMenu.cs">
       <SubType>Form</SubType>
     </Compile>
