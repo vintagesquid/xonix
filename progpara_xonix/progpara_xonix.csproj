@@ -64,6 +64,11 @@
     <Compile Include="PlayerAnt.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Settings.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -76,16 +81,17 @@
     <Compile Include="StartGame.Designer.cs">
       <DependentUpon>StartGame.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="MainMenu.resx">
+      <DependentUpon>MainMenu.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
+    <EmbeddedResource Include="StartGame.resx">
+      <DependentUpon>StartGame.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -100,37 +106,46 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\background.jpg" />
+    <None Include="Resources\Common\background.jpg" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_credits.png" />
+    <None Include="Resources\MainMenu\MainMenu_credits.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_credits_dark.png" />
+    <None Include="Resources\MainMenu\MainMenu_credits_dark.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_quit.png" />
+    <None Include="Resources\MainMenu\MainMenu_quit.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_quit_dark.png" />
+    <None Include="Resources\MainMenu\MainMenu_quit_dark.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_settings.png" />
+    <None Include="Resources\MainMenu\MainMenu_settings.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_settings_dark.png" />
+    <None Include="Resources\MainMenu\MainMenu_settings_dark.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_start-game.png" />
+    <None Include="Resources\MainMenu\MainMenu_start-game.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_start-game_dark.png" />
+    <None Include="Resources\MainMenu\MainMenu_start-game_dark.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_xonix.png" />
+    <None Include="Resources\MainMenu\MainMenu_xonix.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\Main-menu_xonix_dark.png" />
+    <None Include="Resources\MainMenu\MainMenu_xonix_dark.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StartGame\StarGame_player.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StartGame\StartGame_bottomPanel.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StartGame\StartGame_map.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

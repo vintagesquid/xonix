@@ -56,7 +56,7 @@
             // quitBox
             // 
             this.quitBox.BackColor = System.Drawing.Color.Transparent;
-            this.quitBox.Image = global::progpara_xonix.Properties.Resources.Main_menu_quit;
+            this.quitBox.Image = global::progpara_xonix.Properties.Resources.MainMenu_quit;
             this.quitBox.Location = new System.Drawing.Point(875, 704);
             this.quitBox.Margin = new System.Windows.Forms.Padding(0);
             this.quitBox.Name = "quitBox";
@@ -71,7 +71,7 @@
             // creditsBox
             // 
             this.creditsBox.BackColor = System.Drawing.Color.Transparent;
-            this.creditsBox.Image = global::progpara_xonix.Properties.Resources.Main_menu_credits;
+            this.creditsBox.Image = global::progpara_xonix.Properties.Resources.MainMenu_credits;
             this.creditsBox.Location = new System.Drawing.Point(875, 642);
             this.creditsBox.Margin = new System.Windows.Forms.Padding(0);
             this.creditsBox.Name = "creditsBox";
@@ -85,7 +85,7 @@
             // settingsBox
             // 
             this.settingsBox.BackColor = System.Drawing.Color.Transparent;
-            this.settingsBox.Image = global::progpara_xonix.Properties.Resources.Main_menu_settings;
+            this.settingsBox.Image = global::progpara_xonix.Properties.Resources.MainMenu_settings;
             this.settingsBox.Location = new System.Drawing.Point(875, 578);
             this.settingsBox.Margin = new System.Windows.Forms.Padding(0);
             this.settingsBox.Name = "settingsBox";
@@ -99,7 +99,7 @@
             // startGameBox
             // 
             this.startGameBox.BackColor = System.Drawing.Color.Transparent;
-            this.startGameBox.Image = global::progpara_xonix.Properties.Resources.Main_menu_start_game;
+            this.startGameBox.Image = global::progpara_xonix.Properties.Resources.MainMenu_start_game;
             this.startGameBox.Location = new System.Drawing.Point(875, 515);
             this.startGameBox.Margin = new System.Windows.Forms.Padding(0);
             this.startGameBox.Name = "startGameBox";
@@ -116,7 +116,7 @@
             this.xonixBox.AccessibleName = "";
             this.xonixBox.BackColor = System.Drawing.Color.Transparent;
             this.xonixBox.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
-            this.xonixBox.Image = global::progpara_xonix.Properties.Resources.Main_menu_xonix;
+            this.xonixBox.Image = global::progpara_xonix.Properties.Resources.MainMenu_xonix;
             this.xonixBox.Location = new System.Drawing.Point(746, 183);
             this.xonixBox.Name = "xonixBox";
             this.xonixBox.Size = new System.Drawing.Size(430, 103);

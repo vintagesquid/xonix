@@ -19,61 +19,61 @@ namespace progpara_xonix {
         // xonixBox
         // 
         private void xonixBox_MouseLeave(object sender, EventArgs e) {
-            xonixBox.Image = Resources.Main_menu_xonix;
+            xonixBox.Image = Resources.MainMenu_xonix;
         }
         private void xonixBox_MouseMove(object sender, MouseEventArgs e) {
-            xonixBox.Image = Resources.Main_menu_xonix_dark;
+            xonixBox.Image = Resources.MainMenu_xonix_dark;
         }
         // 
         // startGameBox
         // 
         private void startGameBox_MouseLeave(object sender, EventArgs e) {
-            startGameBox.Image = Resources.Main_menu_start_game;
+            startGameBox.Image = Resources.MainMenu_start_game;
         }
         private void startGameBox_MouseMove(object sender, MouseEventArgs e) {
-            startGameBox.Image = Resources.Main_menu_start_game_dark;
+            startGameBox.Image = Resources.MainMenu_start_game_dark;
         }
         private void startGameBox_Click(object sender, EventArgs e) {
             this.Controls.Clear();
             StartGame load = new StartGame();
             this.Controls.Add(load);
+            load.Select();
             load.Show();
         }
         // 
         // settingsBox
         // 
         private void settingsBox_MouseLeave(object sender, EventArgs e) {
-            settingsBox.Image = Resources.Main_menu_settings;
+            settingsBox.Image = Resources.MainMenu_settings;
         }
         private void settingsBox_MouseMove(object sender, MouseEventArgs e) {
-            settingsBox.Image = Resources.Main_menu_settings_dark;
+            settingsBox.Image = Resources.MainMenu_settings_dark;
         }
         // 
         // creditsBox
         // 
         private void creditsBox_MouseLeave(object sender, EventArgs e) {
-            creditsBox.Image = Resources.Main_menu_credits;
+            creditsBox.Image = Resources.MainMenu_credits;
         }
 
         private void creditsBox_MouseMove(object sender, MouseEventArgs e) {
-            creditsBox.Image = Resources.Main_menu_credits_dark;
+            creditsBox.Image = Resources.MainMenu_credits_dark;
 
         }
         // 
         // quitBox
         // 
         private void quitBox_MouseLeave(object sender, EventArgs e) {
-            quitBox.Image = Resources.Main_menu_quit;
+            quitBox.Image = Resources.MainMenu_quit;
         }
 
         private void quitBox_MouseMove(object sender, MouseEventArgs e) {
-            quitBox.Image = Resources.Main_menu_quit_dark;
+            quitBox.Image = Resources.MainMenu_quit_dark;
         }
 
         private void quitBox_Click(object sender, EventArgs e) {
             Application.Exit();
         }
-
 
     }
 }
