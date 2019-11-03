@@ -84,7 +84,6 @@
             this.Controls.Add(this.textBox1);
             this.Name = "StartGame";
             this.Size = new System.Drawing.Size(1920, 1080);
-            this.Load += new System.EventHandler(this.StartGame_Load);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.StartGame_Paint);
             this.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.StartGame_PreviewKeyDown);
             this.ResumeLayout(false);
