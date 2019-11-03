@@ -1,16 +1,13 @@
 ﻿using System;
 
-namespace progpara_xonix
-{
-    public class Grid
-    {
+namespace progpara_xonix {
+    public class Grid {
 		char[,] grid;
 		protected int M, N;
 		PlayerAnt Player;
 		EnemyAnt[] Enemies;
 
-        public Grid(int M, int N)
-        {
+        public Grid(int M, int N) {
 			grid = new char[M, N];
 			this.M = M;
 			this.N = N;
@@ -28,7 +25,7 @@ namespace progpara_xonix
 		// Move all the enemies
 		public void MoveEnemies() {
 			foreach(var enemy in Enemies) {
-				enemy.Move();
+				//enemy.Move();
 			}
 		}
     }
