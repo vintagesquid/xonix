@@ -11,6 +11,7 @@
 
 		<!-- Theme used for syntax highlighting of code -->
 		<link rel="stylesheet" href="lib/css/zenburn.css">
+    <link rel="stylesheet" href="css/bootstrap-grid.css" />
 
 		<!-- Printing and PDF exports -->
 		<script>
@@ -38,6 +39,54 @@
                       <li>Tóth Attila</li>
                   </ul>
               </ul>
+          </section>
+				  <section>
+              <h2>Osztályok</h2>
+              <div class="row">
+                  <div class="col-md-6">
+                      <ul style="font-size:25px">
+                          <li style="color:lightgreen">Ant.cs (abstract)</li>
+                          <ul>
+                              <li style="color:lightgreen">Hangya pozíció</li>
+                          </ul>
+                          <li style="color:yellow">PlayerAnt.cs : Ant</li>
+                          <ul>
+                              <li style="color:red">public void Move(Grid g)</li>
+                          </ul>
+                          <li style="color:yellow">EnemyAnt.cs : Ant</li>
+                          <ul>
+                              <li style="color:lightgreen">Haladási irány (dx, dy)</li>
+                              <li style="color:lightgreen">public void Move(Grid g)</li>
+                              <li style="color:red">Ütközés esetén: throw new exception GameOverException()</li>
+                          </ul>
+                          <li style="color:lightgreen">Grid.cs</li>
+                          <ul>
+                              <li style="color:lightgreen">char[,] grid</li>
+                              <li style="color:lightgreen">public Grid() - Grid inicializálás</li>
+                          </ul>
+                          <li style="color:red">Controls.cs</li>
+                          <li style="color:red">GameData.cs</li>
+                          <ul>
+                              <li style="color:red">Pontszám</li>
+                              <li style="color:red">Élet</li>
+                              <li style="color:red">Terület %</li>
+                              <li style="color:red">Idő</li>
+                          </ul>
+                      </ul>
+                  </div>
+                  <div class="col-md-6">
+                      <ul style="font-size:30px">
+                          <li style="color:lightgreen">MainMenu.cs</li>
+                          <li style="color:lightgreen">StartGame.cs</li>
+                          <li style="color:red">Settings.cs</li>
+                          <ul>
+                              <li style="color:red">Fullscreen.cs</li>
+                              <li style="color:red">Resolution.cs</li>
+                          </ul>
+                          <li style="color:yellow">Credits.cs</li>
+                      </ul>
+                  </div>
+              </div>
           </section>
           </section>
 			</div>
