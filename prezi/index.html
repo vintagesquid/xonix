@@ -1,131 +1,208 @@
 <!doctype html>
 <html>
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-		<title>Xonix</title>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-		<link rel="stylesheet" href="css/reveal.css">
-		<link rel="stylesheet" href="css/theme/black.css">
+	<title>Xonix</title>
 
-		<!-- Theme used for syntax highlighting of code -->
-		<link rel="stylesheet" href="lib/css/zenburn.css">
-    <link rel="stylesheet" href="css/bootstrap-grid.css" />
+	<link rel="stylesheet" href="css/reveal.css">
+	<link rel="stylesheet" href="css/theme/black.css">
 
-		<!-- Printing and PDF exports -->
-		<script>
-			var link = document.createElement( 'link' );
-			link.rel = 'stylesheet';
-			link.type = 'text/css';
-			link.href = window.location.search.match( /print-pdf/gi ) ? 'css/print/pdf.css' : 'css/print/paper.css';
-			document.getElementsByTagName( 'head' )[0].appendChild( link );
-		</script>
-	</head>
-	<body>
-		<div class="reveal">
-			<div class="slides">
-          <section>
-              <h2>Felosztás</h2>
-              <ul>
-                  <li>Frontend</li>
-                  <ul>
-                      <li>Ducsai Bálint</li>
-                      <li>Bolemányi István</li>
-                  </ul>
-                  <li>Backend</li>
-                  <ul>
-                      <li>Vas Richárd</li>
-                      <li>Tóth Attila</li>
-                  </ul>
-              </ul>
-          </section>
-				  <section>
-              <h2>Osztályok</h2>
-              <div class="row">
-                  <div class="col-md-6">
-                      <ul style="font-size:25px">
-                          <li style="color:lightgreen">Ant.cs (abstract)</li>
-                          <ul>
-                              <li style="color:lightgreen">Hangya pozíció</li>
-                          </ul>
-                          <li style="color:yellow">PlayerAnt.cs : Ant</li>
-                          <ul>
-                              <li style="color:red">public void Move(Grid g)</li>
-                          </ul>
-                          <li style="color:yellow">EnemyAnt.cs : Ant</li>
-                          <ul>
-                              <li style="color:lightgreen">Haladási irány (dx, dy)</li>
-                              <li style="color:lightgreen">public void Move(Grid g)</li>
-                              <li style="color:red">Ütközés esetén: throw new exception GameOverException()</li>
-                          </ul>
-                          <li style="color:lightgreen">Grid.cs</li>
-                          <ul>
-                              <li style="color:lightgreen">char[,] grid</li>
-                              <li style="color:lightgreen">public Grid() - Grid inicializálás</li>
-                          </ul>
-                          <li style="color:red">Controls.cs</li>
-                          <li style="color:red">GameData.cs</li>
-                          <ul>
-                              <li style="color:red">Pontszám</li>
-                              <li style="color:red">Élet</li>
-                              <li style="color:red">Terület %</li>
-                              <li style="color:red">Idő</li>
-                          </ul>
-                      </ul>
-                  </div>
-                  <div class="col-md-6">
-                      <ul style="font-size:30px">
-                          <li style="color:lightgreen">MainMenu.cs</li>
-                          <li style="color:lightgreen">StartGame.cs</li>
-                          <li style="color:red">Settings.cs</li>
-                          <ul>
-                              <li style="color:red">Fullscreen.cs</li>
-                              <li style="color:red">Resolution.cs</li>
-                          </ul>
-                          <li style="color:yellow">Credits.cs</li>
-                      </ul>
-                  </div>
-              </div>
-          </section>
-          <section>
-              <h2>Felületterv</h2>
-              <div class="row">
-                  <div class="col-md-6">
-                      <img src="contents/feluletterv.png" style="width:100%" />
-                  </div>
-                  <div class="col-md-6">
-                      <img src="contents/feluletterv2.png" style="width:100%" />
-                  </div>
-              </div>
-          </section>
-          <section>
-              <h2>Progress</h2>
-              <ul>
-              </ul>
-          </section>
-			</div>
-		</div>
+	<!-- Theme used for syntax highlighting of code -->
+	<link rel="stylesheet" href="lib/css/zenburn.css">
+	<link rel="stylesheet" href="css/bootstrap-grid.css" />
 
-		<script src="lib/js/head.min.js"></script>
-		<script src="js/reveal.js"></script>
+	<!-- Printing and PDF exports -->
+	<script>
+		var link = document.createElement('link');
+		link.rel = 'stylesheet';
+		link.type = 'text/css';
+		link.href = window.location.search.match(/print-pdf/gi) ? 'css/print/pdf.css' : 'css/print/paper.css';
+		document.getElementsByTagName('head')[0].appendChild(link);
+	</script>
 
-		<script>
-			// More info about config & dependencies:
-			// - https://github.com/hakimel/reveal.js#configuration
-			// - https://github.com/hakimel/reveal.js#dependencies
-			Reveal.initialize({
-				transition: "slide",
-				controls: false,
-				progress: false,
-				hash: true,
-				dependencies: [
-					{ src: 'plugin/markdown/marked.js' },
-					{ src: 'plugin/markdown/markdown.js' },
-					{ src: 'plugin/notes/notes.js', async: true },
-					{ src: 'plugin/highlight/highlight.js', async: true, callback: function() { hljs.initHighlightingOnLoad(); } }
-				]
+	<script src="http://code.jquery.com/jquery-1.4.2.min.js"></script>
+
+
+	<script>
+		var vidCounter = 0;
+
+		function toggleFullScreen(id) {
+			var videoElement = document.getElementById(id);
+			$("#" + id).bind('ended', function() {
+				document.webkitCancelFullScreen();
 			});
-		</script>
-	</body>
+			videoElement.play();
+			videoElement.webkitRequestFullScreen(Element.ALLOW_KEYBOARD_INPUT);
+		}
+		document.addEventListener("keydown", function(e) {
+
+			var vid1 = document.getElementById("myVideo1");
+			var vid2 = document.getElementById("myVideo2");
+			if (e.keyCode == 13) {
+				if (vidCounter == 0) {
+					toggleFullScreen("myVideo1");
+					vidCounter = 1;
+				} else if (vidCounter == 1) {
+					toggleFullScreen("myVideo2");
+					vidCounter = 0;
+				}
+			}
+		}, false);
+	</script>
+</head>
+
+<body>
+	<div class="reveal">
+		<div class="slides">
+			<section>
+				<h2>Feladatok felosztása</h2>
+				<h4>2-2 fős csapat</h4>
+				<div class="row" style="font-size:30px">
+					<div class="col-md-6">
+						<ul>
+							<li>Alkalmazás logika</li>
+							<ul>
+								<li>Nehézségi szintek</li>
+								<li>Score, lifepoints, coverage, time, etc.</li>
+								<li>Terület foglalás</li>
+								<li>Ütközés kezelés</li>
+								<li>Játékos hangya </li>
+								<li>Hangya definiálása</li>
+								<li>Ellenség hangyái</li>
+								<li>Pálya adatok tárolása</li>
+							</ul>
+						</ul>
+					</div>
+					<div class="col-md-6">
+						<ul>
+							<li>GUI</li>
+							<ul>
+								<li>Main Menu / User Control GUI</li>
+								<li>Pálya megjelenítés</li>
+								<li>Player és NPC megjelenítés</li>
+								<li>HUD</li>
+							</ul>
+						</ul>
+					</div>
+				</div>
+				<p style="font-size: 10px; font-family: Times New Roman; float: right;">~körbelüli todo list</p>
+			</section>
+			<section>
+				<h2>Osztályok</h2>
+				<div class="row" style="font-size:25px">
+					<div class="col-md-6">
+						<ul>
+							<li style="color:lightgreen">Ant.cs (abstract)</li>
+							<ul>
+								<li style="color:lightgreen">Hangya pozíció</li>
+							</ul>
+							<li style="color:yellow">PlayerAnt.cs : Ant</li>
+							<ul>
+								<li style="color:red">public void Move(Grid g)</li>
+							</ul>
+							<li style="color:yellow">EnemyAnt.cs : Ant</li>
+							<ul>
+								<li style="color:lightgreen">Haladási irány (dx, dy)</li>
+								<li style="color:lightgreen">public void Move(Grid g)</li>
+								<li style="color:red">Ütközés esetén: throw new exception GameOverException()</li>
+							</ul>
+							<li style="color:lightgreen">Grid.cs</li>
+							<ul>
+								<li style="color:lightgreen">char[,] grid</li>
+								<li style="color:lightgreen">public Grid() - Grid inicializálás</li>
+							</ul>
+							<li style="color:red">Controls.cs</li>
+							<li style="color:red">GameData.cs</li>
+							<ul>
+								<li style="color:red">Pontszám</li>
+								<li style="color:red">Élet</li>
+								<li style="color:red">Terület %</li>
+								<li style="color:red">Idő</li>
+							</ul>
+						</ul>
+					</div>
+					<div class="col-md-6">
+						<ul>
+							<li style="color:lightgreen">MainMenu.cs</li>
+							<li style="color:lightgreen">StartGame.cs</li>
+							<li style="color:yellow">Settings.cs</li>
+							<ul>
+								<li style="color:red">Fullscreen.cs</li>
+								<li style="color:red">Resolution.cs</li>
+							</ul>
+							<li style="color:yellow">Credits.cs</li>
+						</ul>
+					</div>
+					<div class="grid" style="position: fixed; top: 90%; left: 85%; font-size: 15px; text-align: left; width: 100%;">
+						<div style="width: 14px; height: 14px; background-color: red; float: left; margin-right: 1%;position: relative;top: 1px;"></div>
+						<div>Tervezett</div>
+						<div style="width: 14px; height: 14px; background-color: yellow; float: left; margin-right: 1%;position: relative;top: 1px;"></div>
+						<div>Nincs kesz</div>
+						<div style="width: 14px; height: 14px; background-color: lightgreen; float: left; margin-right: 1%;position: relative;top: 1px;"></div>
+						<div>Teljesen kesz (szinte)</div>
+					</div>
+			</section>
+			<section>
+				<h2>Felületterv</h2>
+				<div class="row">
+					<div class="col-md-6">
+						<img src="contents/feluletterv.png" style="width:100%" />
+					</div>
+					<div class="col-md-6">
+						<img src="contents/feluletterv2.png" style="width: 100%;position: relative;top: 200px;right: 150px;" />
+					</div>
+				</div>
+			</section>
+			<section data-state="stats">
+				<h2>Progress</h2>
+				<img src="contents/git_commit_count.png">
+				<video id="myVideo1" width="400" height="400" style="float: left; margin: auto;">
+					<source src="contents/startgame_state.mp4" type="video/mp4">
+				</video>
+				<video id="myVideo2" width="400" height="400" style="margin: auto" autoplay>
+					<source src="contents/enemy_move_state.mp4" type="video/mp4">
+				</video>
+				<ul>
+				</ul>
+			</section>
+		</div>
+	</div>
+
+	<script src="lib/js/head.min.js"></script>
+	<script src="js/reveal.js"></script>
+
+	<script>
+		// More info about config & dependencies:
+		// - https://github.com/hakimel/reveal.js#configuration
+		// - https://github.com/hakimel/reveal.js#dependencies
+		Reveal.initialize({
+			transition: "slide",
+			controls: false,
+			progress: false,
+			hash: true,
+			dependencies: [{
+					src: 'plugin/markdown/marked.js'
+				},
+				{
+					src: 'plugin/markdown/markdown.js'
+				},
+				{
+					src: 'plugin/notes/notes.js',
+					async: true
+				},
+				{
+					src: 'plugin/highlight/highlight.js',
+					async: true,
+					callback: function() {
+						hljs.initHighlightingOnLoad();
+					}
+				}
+			]
+		});
+	</script>
+</body>
+
 </html>
