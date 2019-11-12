@@ -29,6 +29,7 @@ namespace progpara_xonix {
             Brush redBrush = new SolidBrush(Color.Red);
             Brush greenBrush = new SolidBrush(Color.Green);
             Brush yellowBrush = new SolidBrush(Color.Yellow);
+            Brush blueBrush = new SolidBrush(Color.Blue);
 
 
             // Draw Map
@@ -43,6 +44,10 @@ namespace progpara_xonix {
                     e.Graphics.FillRectangle(yellowBrush, rect);
                 }
                 index++;
+            }
+            foreach(var rect in map.EnemiesSpace)
+            {
+                e.Graphics.FillRectangle(blueBrush, rect);
             }
 
             // Draw player
@@ -82,7 +87,7 @@ namespace progpara_xonix {
         }
         private void movePlayerTimer_Tick(object sender, EventArgs e) {
             // Player movement
-            map.Player = new PlayerAnt(x, y);
+            map.Player = new PlayerAnt(x, y, map);
             if (x+xMove >= 0 && x+xMove < 1920) {
                 x += xMove;
             }
@@ -90,6 +95,8 @@ namespace progpara_xonix {
                 y += yMove;
             }
 
+            // Enemy movement
+            map.MoveEnemies();
 
             // FOR DEBUG ONLY
             textBox1.Text = x.ToString();

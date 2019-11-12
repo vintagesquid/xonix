@@ -2,15 +2,8 @@
 
 namespace progpara_xonix {
     public abstract class Ant {
-        private int x,
-                    y;
-        string AntColor;
+        protected int X,
+                      Y;
 
-        public Ant(int posX, int posY) {
-            x = posX;
-            y = posY;
-        }
-
-        
     }
 }
