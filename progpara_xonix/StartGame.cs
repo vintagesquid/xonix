@@ -87,7 +87,8 @@ namespace progpara_xonix {
         }
         private void movePlayerTimer_Tick(object sender, EventArgs e) {
             // Player movement
-            map.Player = new PlayerAnt(x, y, map);
+            //map.Player = new PlayerAnt(x, y, map);
+            map.Player.Move(x, y, map);
             if (x+xMove >= 0 && x+xMove < 1920) {
                 x += xMove;
             }
