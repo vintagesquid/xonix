@@ -61,11 +61,11 @@ namespace progpara_xonix {
                 }
             }
             // Initalize grid
-            grid = new char[M, N];
             this.M = M;
             this.N = N;
             hossz = M / 20;
             szel = N / 20;
+            grid = new char[hossz, szel];
             for(int i = 0; i < hossz; i++)
             {
                 for(int j = 0; j < szel; j++)
@@ -106,6 +106,35 @@ namespace progpara_xonix {
 			}
             //this.kiir();
 		}
+
+        // Drop tiles around enemies
+        private void Drop(int x, int y) {
+            if(grid[x, y] == ' ') grid[x, y] = 'T';
+            if (grid[x - 1, y] == ' ') this.Drop(x - 1, y);
+            if (grid[x + 1, y] == ' ') this.Drop(x + 1, y);
+            if (grid[x, y - 1] == ' ') this.Drop(x, y - 1);
+            if (grid[x, y + 1] == ' ') this.Drop(x, y + 1);
+        }
+
+        // Flood fill
+        public void Fill() {
+            foreach(var item in Enemies) {
+                this.Drop(item.X, item.Y);
+            }
+            playerTerritory = new List<Rectangle>();
+            enemyTerritory = new List<Rectangle>();
+            for (int i = 0; i < hossz; i++)
+                for (int j = 0; j < szel; j++) {
+                    if (grid[i, j] == 'T') {
+                        grid[i, j] = ' ';
+                        enemyTerritory.Add(new Rectangle(i * 20, j * 20, 20, 20));
+                    }
+                    else {
+                        grid[i, j] = 'W';
+                        playerTerritory.Add(new Rectangle(i * 20, j * 20, 20, 20));
+                    }
+                }
+        }
 
         public void kiir()
         {
