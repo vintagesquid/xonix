@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Runtime.Serialization;
+using System.Windows.Forms;
 
 namespace progpara_xonix {
     [Serializable]
-    internal class GameOverException : Exception {
-        public GameOverException() {
+    public class GameOverException : Exception {
+        public GameOverException() : base() {
         }
     }
 }
