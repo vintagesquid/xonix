@@ -25,42 +25,44 @@ namespace progpara_xonix {
 
         private void StartGame_Paint(object sender, PaintEventArgs e) {
             this.DoubleBuffered = true; // to prevent screen flickering
-            
-            Brush redBrush = new SolidBrush(Color.Red);
-            Brush greenBrush = new SolidBrush(Color.Green);
-            Brush yellowBrush = new SolidBrush(Color.Yellow);
-            Brush blueBrush = new SolidBrush(Color.Blue);
+
+            Brush playerTerritoryBrush = new SolidBrush(Color.FromArgb(255, 220, 220, 220));
+            Brush enemyTerritoryBrush = new SolidBrush(Color.FromArgb(255, 166, 166, 166));
+            Brush streakBrush = new SolidBrush(Color.FromArgb(80, 205, 53, 85));
 
 
             // Draw Map
-            int index = 0;
-            foreach (var rect in map.PlayerTerritory) {
-                e.Graphics.FillRectangle(greenBrush, rect);
-            }
-            foreach (var rect in map.EnemyTerritory) {
-                if (map.ColorOption[index] == 0) {
-                    e.Graphics.FillRectangle(redBrush, rect);
-                } else if (map.ColorOption[index] == 1) {
-                    e.Graphics.FillRectangle(yellowBrush, rect);
+            for (int i = 0; i < 1920; i += 20) {
+                for (int j = 0; j < 1000; j += 20) {
+                    if (map.grid[(i / 20), (j / 20)] == 'W') {
+                        Rectangle playerTerriotryRectangles = new Rectangle(i, j, 20, 20);
+                        e.Graphics.FillRectangle(playerTerritoryBrush, playerTerriotryRectangles);
+                    }
+                    if (map.grid[(i / 20), (j / 20)] == ' ') {
+                        Rectangle enemyter = new Rectangle(i, j, 20, 20);
+                        e.Graphics.FillRectangle(enemyTerritoryBrush, enemyter);
+                    }
+                    if (map.grid[(i / 20), (j / 20)] == 'P') {
+                        Rectangle enemyter = new Rectangle(i, j, 20, 20);
+                        e.Graphics.FillRectangle(streakBrush, enemyter);
+                    }
                 }
-                index++;
-            }
-            foreach(var rect in map.EnemiesSpace)
-            {
-                e.Graphics.FillRectangle(blueBrush, rect);
             }
 
-            // Draw player
-            Image playerImage = new Bitmap(progpara_xonix.Properties.Resources.StarGame_player);
-            TextureBrush playerBrush = new TextureBrush(playerImage);
-            e.Graphics.FillRectangle(playerBrush, map.Player.RectPlayer);
-
-            // Draw line after player on enemy territory
-            map.TerritoryOccupation();
+            // Draw enemies
+            foreach (var rect in map.EnemiesSpace) {
+                Image enemyImage = new Bitmap(progpara_xonix.Properties.Resources.StartGame_enemy);
+                TextureBrush enemyBrush = new TextureBrush(enemyImage);
+                e.Graphics.FillRectangle(enemyBrush, rect);
+            }
             
 
+            // Draw player
+            Image playerImage = new Bitmap(progpara_xonix.Properties.Resources.StartGame_player);
+            TextureBrush playerBrush = new TextureBrush(playerImage);
+            e.Graphics.FillRectangle(playerBrush, map.Player.RectPlayer);
+           
         }
-
 
         private void StartGame_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e) {
             // Contols
@@ -80,32 +82,40 @@ namespace progpara_xonix {
                 xMove = 0;
                 yMove = -20;
             }
-            // ADD: Pause screen
+            // TODO: show pause screen
             if (e.KeyData == Keys.Escape) {
                 Application.Exit();
             }
         }
-        private void movePlayerTimer_Tick(object sender, EventArgs e) {
+        private void playerTimer_Tick(object sender, EventArgs e) {
             // Player movement
-            //map.Player = new PlayerAnt(x, y, map);
-            map.Player.Move(x, y, map);
-            if (x+xMove >= 0 && x+xMove < 1920) {
+            try {
+                map.Player.Move(x, y, map);
+            } catch (GameOverException) {
+                //TODO: show game over screen
+                Application.Exit();
+            }
+            if (x + xMove >= 0 && x + xMove < 1920) {
                 x += xMove;
             }
-            if (y+yMove >= 0 && y+yMove < 1000) {
+            if (y + yMove >= 0 && y + yMove < 1000) {
                 y += yMove;
             }
 
-            // Enemy movement
-            map.MoveEnemies();
 
             // FOR DEBUG ONLY
             textBox1.Text = x.ToString();
-            textBox2.Text = y.ToString();            
+            textBox2.Text = y.ToString();
+            textBox3.Text = map.EnemiesSpace.Count.ToString();
 
             Invalidate(); // to redraw
         }
 
-
+        //TODO: get dificculty
+        private void enemyTimer_Tick(object sender, EventArgs e) {
+            // Enemy movement
+            this.enemyTimer.Interval = 50;
+            map.MoveEnemies();
+        }
     }
 }
