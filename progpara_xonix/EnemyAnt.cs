@@ -19,126 +19,89 @@ namespace progpara_xonix {
             y = r.Next(1, szel - 1);
         }
         // Move the ants
-        public void Move(Grid g)
-        {
+        public void Move(Grid g) {
             g.grid[x, y] = ' ';
-            if (dx == 0 && dy == 0)
-            { // bal fel
-              // Top left corner bounce
-                if (g.grid[x - 1, y] == 'W' && g.grid[x, y - 1] == 'W' && g.grid[x - 1, y - 1] == 'W')
-                {
+            if (dx == 0 && dy == 0) { // bal fel
+                                      // Top left corner bounce
+                if (g.grid[x - 1, y] == 'W' && g.grid[x, y - 1] == 'W' && g.grid[x - 1, y - 1] == 'W') {
                     // Bounce jobb le
                     dx = 1; dy = 1;
                     x++; y++;
                     // Left wall bounce
-                }
-                else if (g.grid[x, y - 1] == 'W')
-                {
+                } else if (g.grid[x, y - 1] == 'W') {
                     // Bounce jobb fel
                     dx = 1; dy = 0;
                     x--; y++;
                     // Top wall bounce
-                }
-                else if (g.grid[x - 1, y] == 'W')
-                {
+                } else if (g.grid[x - 1, y] == 'W') {
                     // Bounce bal le
                     dx = 0; dy = 1;
                     x++; y--;
-                }
-                else
-                {
+                } else {
                     x--; y--;
                 }
-            }
-            else if (dx == 0 && dy == 1)
-            { // bal le
-              // Bottom left corner bounce
-                if (g.grid[x + 1, y] == 'W' && g.grid[x, y - 1] == 'W' && g.grid[x + 1, y - 1] == 'W')
-                {
+            } else if (dx == 0 && dy == 1) { // bal le
+                                             // Bottom left corner bounce
+                if (g.grid[x + 1, y] == 'W' && g.grid[x, y - 1] == 'W' && g.grid[x + 1, y - 1] == 'W') {
                     // Bounce jobb fel
                     dx = 1; dy = 0;
                     x--; y++;
                     // Left wall bounce
-                }
-                else if (g.grid[x, y - 1] == 'W')
-                {
+                } else if (g.grid[x, y - 1] == 'W') {
                     // Bounce jobb le
                     dx = 1; dy = 1;
                     x++; y++;
                     // Bottom wall bounce
-                }
-                else if (g.grid[x + 1, y] == 'W')
-                {
+                } else if (g.grid[x + 1, y] == 'W') {
                     // Bounce bal fel
                     dx = 0; dy = 0;
                     x--; y--;
-                }
-                else
-                {
+                } else {
                     x++; y--;
                 }
-            }
-            else if (dx == 1 && dy == 0)
-            { // jobb fel
-              // Top right corner bounce
-                if (g.grid[x - 1, y] == 'W' && g.grid[x, y + 1] == 'W' && g.grid[x - 1, y + 1] == 'W')
-                {
+            } else if (dx == 1 && dy == 0) { // jobb fel
+                                             // Top right corner bounce
+                if (g.grid[x - 1, y] == 'W' && g.grid[x, y + 1] == 'W' && g.grid[x - 1, y + 1] == 'W') {
                     // Bounce bal le
                     dx = 0; dy = 1;
                     x++; y--;
                     // Right wall bounce
-                }
-                else if (g.grid[x, y + 1] == 'W')
-                {
+                } else if (g.grid[x, y + 1] == 'W') {
                     // Bounce bal fel
                     dx = 0; dy = 0;
                     x--; y--;
                     // Top wall bounce
-                }
-                else if (g.grid[x - 1, y] == 'W')
-                {
+                } else if (g.grid[x - 1, y] == 'W') {
                     // Bounce jobb le
                     dx = 1; dy = 1;
                     x++; y++;
-                }
-                else
-                {
+                } else {
                     x--; y++;
                 }
-            }
-            else if (dx == 1 && dy == 1)
-            { // jobb le
-              // Bottom right corner bounce
-                if (g.grid[x + 1, y] == 'W' && g.grid[x, y + 1] == 'W' && g.grid[x + 1, y + 1] == 'W')
-                {
+            } else if (dx == 1 && dy == 1) { // jobb le
+                                             // Bottom right corner bounce
+                if (g.grid[x + 1, y] == 'W' && g.grid[x, y + 1] == 'W' && g.grid[x + 1, y + 1] == 'W') {
                     // Bounce bal fel
                     dx = 0; dy = 0;
                     x--; y--;
                     // Bottom wall bounce
-                }
-                else if (g.grid[x + 1, y] == 'W')
-                {
+                } else if (g.grid[x + 1, y] == 'W') {
                     // Bounce jobb fel
                     dx = 1; dy = 0;
                     x--; y++;
                     // Right wall bounce
-                }
-                else if (g.grid[x, y + 1] == 'W')
-                {
+                } else if (g.grid[x, y + 1] == 'W') {
                     // Bounce bal le
                     dx = 0; dy = 1;
                     x++; y--;
-                }
-                else
-                {
+                } else {
                     x++; y++;
                 }
             }
             g.grid[x, y] = 'E';
         }
-        public Rectangle GetPosition()
-        {
-            return new Rectangle(X*20, Y*20, 20, 20);
+        public Rectangle GetPosition() {
+            return new Rectangle(X * 20, Y * 20, 20, 20);
         }
     }
 }
