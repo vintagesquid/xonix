@@ -113,29 +113,9 @@ namespace progpara_xonix.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap MainMenu_credits_dark {
-            get {
-                object obj = ResourceManager.GetObject("MainMenu_credits_dark", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap MainMenu_quit {
             get {
                 object obj = ResourceManager.GetObject("MainMenu_quit", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap MainMenu_quit_dark {
-            get {
-                object obj = ResourceManager.GetObject("MainMenu_quit_dark", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -153,29 +133,9 @@ namespace progpara_xonix.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap MainMenu_settings_dark {
-            get {
-                object obj = ResourceManager.GetObject("MainMenu_settings_dark", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap MainMenu_start_game {
             get {
                 object obj = ResourceManager.GetObject("MainMenu_start_game", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap MainMenu_start_game_dark {
-            get {
-                object obj = ResourceManager.GetObject("MainMenu_start_game_dark", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -193,9 +153,49 @@ namespace progpara_xonix.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap MainMenu_xonix_dark {
+        internal static System.Drawing.Bitmap PauseScreen_exit {
             get {
-                object obj = ResourceManager.GetObject("MainMenu_xonix_dark", resourceCulture);
+                object obj = ResourceManager.GetObject("PauseScreen_exit", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PauseScreen_restart {
+            get {
+                object obj = ResourceManager.GetObject("PauseScreen_restart", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PauseScreen_resume {
+            get {
+                object obj = ResourceManager.GetObject("PauseScreen_resume", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PauseScreen_score {
+            get {
+                object obj = ResourceManager.GetObject("PauseScreen_score", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PauseScreen_time {
+            get {
+                object obj = ResourceManager.GetObject("PauseScreen_time", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -213,29 +213,9 @@ namespace progpara_xonix.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Setting_audio_off_dark {
-            get {
-                object obj = ResourceManager.GetObject("Setting_audio_off_dark", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap Setting_audio_on {
             get {
                 object obj = ResourceManager.GetObject("Setting_audio_on", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Setting_audio_on_dark {
-            get {
-                object obj = ResourceManager.GetObject("Setting_audio_on_dark", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -253,29 +233,9 @@ namespace progpara_xonix.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Setting_fullscreen_dark {
-            get {
-                object obj = ResourceManager.GetObject("Setting_fullscreen_dark", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
         internal static System.Drawing.Bitmap Setting_resolution {
             get {
                 object obj = ResourceManager.GetObject("Setting_resolution", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Setting_resolution_dark {
-            get {
-                object obj = ResourceManager.GetObject("Setting_resolution_dark", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

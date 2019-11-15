@@ -133,56 +133,44 @@
   <data name="MainMenu_credits" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\MainMenu\MainMenu_credits.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="MainMenu_credits_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\MainMenu\MainMenu_credits_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="MainMenu_quit" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\MainMenu\MainMenu_quit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="MainMenu_quit_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\MainMenu\MainMenu_quit_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="MainMenu_settings" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\MainMenu\MainMenu_settings.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="MainMenu_settings_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\MainMenu\MainMenu_settings_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="MainMenu_start_game" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\MainMenu\MainMenu_start-game.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="MainMenu_start_game_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\MainMenu\MainMenu_start-game_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="MainMenu_xonix" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\MainMenu\MainMenu_xonix.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="MainMenu_xonix_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\MainMenu\MainMenu_xonix_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="PauseScreen_exit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\StartGame\PauseScreen_exit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PauseScreen_restart" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\StartGame\PauseScreen_restart.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PauseScreen_resume" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\StartGame\PauseScreen_resume.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PauseScreen_score" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\StartGame\PauseScreen_score.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PauseScreen_time" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\StartGame\PauseScreen_time.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Setting_audio_off" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Settings\Setting_audio-off.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Setting_audio_off_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Settings\Setting_audio-off_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Setting_audio_on" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Settings\Setting_audio-on.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Setting_audio_on_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Settings\Setting_audio-on_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Setting_fullscreen" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Settings\Setting_fullscreen.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Setting_fullscreen_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Settings\Setting_fullscreen_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Setting_resolution" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Settings\Setting_resolution.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Setting_resolution_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Settings\Setting_resolution_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="StartGame_bottomPanel" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\StartGame\StartGame_bottomPanel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
