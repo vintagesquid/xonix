@@ -8,9 +8,9 @@ namespace progpara_xonix {
         List<Rectangle> enemiesSpace = new List<Rectangle>();
 
         protected int M, N;
-        protected int hossz, szel;
+        protected int length, width;
         private PlayerAnt player;
-        private List<EnemyAnt> Enemies;
+        private List<EnemyAnt> enemies;
         public char[,] grid;
 
         public PlayerAnt Player {
@@ -29,29 +29,29 @@ namespace progpara_xonix {
             // Initalize grid
             this.M = M;
             this.N = N;
-            hossz = M / 20;
-            szel = N / 20;
-            grid = new char[hossz, szel];
-            for (int i = 0; i < hossz; i++) {
-                for (int j = 0; j < szel; j++) {
-                    if (i == 0 || j == 0 || i == hossz - 1 || j == szel - 1) grid[i, j] = 'W';
-                    else if (i == 1 || j == 1 || i == hossz - 2 || j == szel - 2) grid[i, j] = 'W';
+            length = M / 20;
+            width = N / 20;
+            grid = new char[length, width];
+            for (int i = 0; i < length; i++) {
+                for (int j = 0; j < width; j++) {
+                    if (i == 0 || j == 0 || i == length - 1 || j == width - 1) grid[i, j] = 'W';
+                    else if (i == 1 || j == 1 || i == length - 2 || j == width - 2) grid[i, j] = 'W';
                     else grid[i, j] = ' ';
                 }
             }
 
             // Create player and enemies
             player = new PlayerAnt(M / 2, 0, this);
-            Enemies = new List<EnemyAnt>();
+            enemies = new List<EnemyAnt>();
             for (int i = 0; i < 4; i++) {
-                Enemies.Add(new EnemyAnt(hossz, szel));
+                enemies.Add(new EnemyAnt(length, width));
             }
         }
 
         // Move all the enemies
         public void MoveEnemies() {
             enemiesSpace = new List<Rectangle>();
-            foreach (var enemy in Enemies) {
+            foreach (var enemy in enemies) {
                 enemy.Move(this);
                 enemiesSpace.Add(enemy.GetPosition());
             }
@@ -68,11 +68,11 @@ namespace progpara_xonix {
 
         // Flood fill
         public void Fill() {
-            foreach (var item in Enemies) {
+            foreach (var item in enemies) {
                 this.Drop(item.X, item.Y);
             }
-            for (int i = 0; i < hossz; i++)
-                for (int j = 0; j < szel; j++) {
+            for (int i = 0; i < length; i++)
+                for (int j = 0; j < width; j++) {
                     if (grid[i, j] == 'T') {
                         grid[i, j] = ' ';
                     } else {

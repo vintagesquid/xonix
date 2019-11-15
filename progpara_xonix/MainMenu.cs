@@ -11,7 +11,8 @@ using progpara_xonix.Properties;
 
 
 namespace progpara_xonix {
-    public partial class MainMenu : Form {
+    public partial class MainMenu : UserControl {
+        //ImageProcessor imageProcessor = new ImageProcessor();
         public MainMenu() {
             InitializeComponent();
         }
@@ -21,8 +22,8 @@ namespace progpara_xonix {
         private void xonixBox_MouseLeave(object sender, EventArgs e) {
             xonixBox.Image = Resources.MainMenu_xonix;
         }
-        private void xonixBox_MouseMove(object sender, MouseEventArgs e) {
-            xonixBox.Image = Resources.MainMenu_xonix_dark;
+        private void xonixBox_MouseEnter(object sender, EventArgs e) {
+            xonixBox.Image = ImageProcessor.AdjustBrightness(xonixBox.Image, 0.6f);
         }
         // 
         // startGameBox
@@ -30,8 +31,9 @@ namespace progpara_xonix {
         private void startGameBox_MouseLeave(object sender, EventArgs e) {
             startGameBox.Image = Resources.MainMenu_start_game;
         }
-        private void startGameBox_MouseMove(object sender, MouseEventArgs e) {
-            startGameBox.Image = Resources.MainMenu_start_game_dark;
+        private void startGameBox_MouseEnter(object sender, EventArgs e) {
+            startGameBox.Image = ImageProcessor.AdjustBrightness(startGameBox.Image, 0.6f);
+
         }
         private void startGameBox_Click(object sender, EventArgs e) {
             this.Controls.Clear();
@@ -46,8 +48,15 @@ namespace progpara_xonix {
         private void settingsBox_MouseLeave(object sender, EventArgs e) {
             settingsBox.Image = Resources.MainMenu_settings;
         }
-        private void settingsBox_MouseMove(object sender, MouseEventArgs e) {
-            settingsBox.Image = Resources.MainMenu_settings_dark;
+        private void settingsBox_MouseEnter(object sender, EventArgs e) {
+            settingsBox.Image = ImageProcessor.AdjustBrightness(settingsBox.Image, 0.6f);
+        }
+        private void settingsBox_Click(object sender, EventArgs e) {
+            this.Controls.Clear();
+            Settings load = new Settings();
+            this.Controls.Add(load);
+            load.Select();
+            load.Show();
         }
         // 
         // creditsBox
@@ -55,10 +64,8 @@ namespace progpara_xonix {
         private void creditsBox_MouseLeave(object sender, EventArgs e) {
             creditsBox.Image = Resources.MainMenu_credits;
         }
-
-        private void creditsBox_MouseMove(object sender, MouseEventArgs e) {
-            creditsBox.Image = Resources.MainMenu_credits_dark;
-
+        private void creditsBox_MouseEnter(object sender, EventArgs e) {
+            creditsBox.Image = ImageProcessor.AdjustBrightness(creditsBox.Image, 0.6f);
         }
         // 
         // quitBox
@@ -66,14 +73,15 @@ namespace progpara_xonix {
         private void quitBox_MouseLeave(object sender, EventArgs e) {
             quitBox.Image = Resources.MainMenu_quit;
         }
+        private void quitBox_MouseEnter(object sender, EventArgs e) {
+            quitBox.Image = ImageProcessor.AdjustBrightness(quitBox.Image, 0.6f);
 
-        private void quitBox_MouseMove(object sender, MouseEventArgs e) {
-            quitBox.Image = Resources.MainMenu_quit_dark;
         }
 
         private void quitBox_Click(object sender, EventArgs e) {
             Application.Exit();
         }
+
 
     }
 }

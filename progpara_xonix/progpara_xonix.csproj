@@ -54,10 +54,17 @@
       <DependentUpon>Credits.cs</DependentUpon>
     </Compile>
     <Compile Include="EnemyAnt.cs" />
+    <Compile Include="GameManager.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GameManager.Designer.cs">
+      <DependentUpon>GameManager.cs</DependentUpon>
+    </Compile>
     <Compile Include="GameOverException.cs" />
     <Compile Include="Grid.cs" />
+    <Compile Include="ImageProcessor.cs" />
     <Compile Include="MainMenu.cs">
-      <SubType>Form</SubType>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="MainMenu.Designer.cs">
       <DependentUpon>MainMenu.cs</DependentUpon>
@@ -77,6 +84,12 @@
     <Compile Include="StartGame.Designer.cs">
       <DependentUpon>StartGame.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="GameManager.resx">
+      <DependentUpon>GameManager.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainMenu.resx">
+      <DependentUpon>MainMenu.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -87,6 +100,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Settings.resx">
+      <DependentUpon>Settings.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="StartGame.resx">
       <DependentUpon>StartGame.cs</DependentUpon>
     </EmbeddedResource>
@@ -104,13 +120,9 @@
     <None Include="Resources\Credits\Credits_algorithm.png" />
     <None Include="Resources\Credits\Credits_graphics.png" />
     <None Include="Resources\Settings\Setting_audio-off.png" />
-    <None Include="Resources\Settings\Setting_audio-off_dark.png" />
     <None Include="Resources\Settings\Setting_audio-on.png" />
-    <None Include="Resources\Settings\Setting_audio-on_dark.png" />
     <None Include="Resources\Settings\Setting_fullscreen.png" />
-    <None Include="Resources\Settings\Setting_fullscreen_dark.png" />
     <None Include="Resources\Settings\Setting_resolution.png" />
-    <None Include="Resources\Settings\Setting_resolution_dark.png" />
     <None Include="Resources\StartGame\StartGame_enemy.png" />
   </ItemGroup>
   <ItemGroup>
@@ -120,31 +132,16 @@
     <None Include="Resources\MainMenu\MainMenu_credits.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\MainMenu\MainMenu_credits_dark.png" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Resources\MainMenu\MainMenu_quit.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\MainMenu\MainMenu_quit_dark.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\MainMenu\MainMenu_settings.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\MainMenu\MainMenu_settings_dark.png" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Resources\MainMenu\MainMenu_start-game.png" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\MainMenu\MainMenu_start-game_dark.png" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="Resources\MainMenu\MainMenu_xonix.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\MainMenu\MainMenu_xonix_dark.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\StartGame\StartGame_bottomPanel.png" />
@@ -154,6 +151,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\StartGame\StartGame_player.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StartGame\PauseScreen_exit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StartGame\PauseScreen_restart.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StartGame\PauseScreen_resume.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StartGame\PauseScreen_score.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\StartGame\PauseScreen_time.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

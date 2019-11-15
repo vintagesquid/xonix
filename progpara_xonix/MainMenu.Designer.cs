@@ -65,8 +65,8 @@
             this.quitBox.TabIndex = 4;
             this.quitBox.TabStop = false;
             this.quitBox.Click += new System.EventHandler(this.quitBox_Click);
+            this.quitBox.MouseEnter += new System.EventHandler(this.quitBox_MouseEnter);
             this.quitBox.MouseLeave += new System.EventHandler(this.quitBox_MouseLeave);
-            this.quitBox.MouseMove += new System.Windows.Forms.MouseEventHandler(this.quitBox_MouseMove);
             // 
             // creditsBox
             // 
@@ -79,8 +79,8 @@
             this.creditsBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.creditsBox.TabIndex = 3;
             this.creditsBox.TabStop = false;
+            this.creditsBox.MouseEnter += new System.EventHandler(this.creditsBox_MouseEnter);
             this.creditsBox.MouseLeave += new System.EventHandler(this.creditsBox_MouseLeave);
-            this.creditsBox.MouseMove += new System.Windows.Forms.MouseEventHandler(this.creditsBox_MouseMove);
             // 
             // settingsBox
             // 
@@ -93,8 +93,9 @@
             this.settingsBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.settingsBox.TabIndex = 2;
             this.settingsBox.TabStop = false;
+            this.settingsBox.Click += new System.EventHandler(this.settingsBox_Click);
+            this.settingsBox.MouseEnter += new System.EventHandler(this.settingsBox_MouseEnter);
             this.settingsBox.MouseLeave += new System.EventHandler(this.settingsBox_MouseLeave);
-            this.settingsBox.MouseMove += new System.Windows.Forms.MouseEventHandler(this.settingsBox_MouseMove);
             // 
             // startGameBox
             // 
@@ -108,8 +109,8 @@
             this.startGameBox.TabIndex = 1;
             this.startGameBox.TabStop = false;
             this.startGameBox.Click += new System.EventHandler(this.startGameBox_Click);
+            this.startGameBox.MouseEnter += new System.EventHandler(this.startGameBox_MouseEnter);
             this.startGameBox.MouseLeave += new System.EventHandler(this.startGameBox_MouseLeave);
-            this.startGameBox.MouseMove += new System.Windows.Forms.MouseEventHandler(this.startGameBox_MouseMove);
             // 
             // xonixBox
             // 
@@ -123,8 +124,8 @@
             this.xonixBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.xonixBox.TabIndex = 0;
             this.xonixBox.TabStop = false;
+            this.xonixBox.MouseEnter += new System.EventHandler(this.xonixBox_MouseEnter);
             this.xonixBox.MouseLeave += new System.EventHandler(this.xonixBox_MouseLeave);
-            this.xonixBox.MouseMove += new System.Windows.Forms.MouseEventHandler(this.xonixBox_MouseMove);
             // 
             // MainMenu
             // 
@@ -132,10 +133,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1920, 1080);
             this.Controls.Add(this.panel1);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+
             this.Name = "MainMenu";
             this.Text = "Form1";
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.quitBox)).EndInit();
