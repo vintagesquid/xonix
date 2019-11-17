@@ -5,7 +5,7 @@ namespace progpara_xonix
 {
     public class PlayerAnt : Ant {
         private Rectangle rectPlayer;
-        public bool OnEnemyTerritory;
+        private bool OnEnemyTerritory;
 
         public Rectangle RectPlayer {
             get { return rectPlayer; }

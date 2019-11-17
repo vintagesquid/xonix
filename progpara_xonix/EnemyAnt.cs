@@ -21,79 +21,92 @@ namespace progpara_xonix {
         // Move the ants
         public void Move(Grid g) {
             g.grid[x, y] = ' ';
-            if (dx == 0 && dy == 0) { // bal fel
-                                      // Top left corner bounce
-                if (g.grid[x - 1, y] == 'W' && g.grid[x, y - 1] == 'W' && g.grid[x - 1, y - 1] == 'W') {
-                    // Bounce jobb le
-                    dx = 1; dy = 1;
-                    x++; y++;
-                    // Left wall bounce
-                } else if (g.grid[x, y - 1] == 'W') {
-                    // Bounce jobb fel
+            if (dx == 0 && dy == 0) { // left up
+                if (g.grid[x - 1, y - 1] == 'P') {
+                    throw new GameOverException();
+                }
+                // Left wall/enemy bounce
+                if (g.grid[x, y - 1] == 'W' || g.grid[x, y - 1] == 'E') {
+                    // Bounce right up
                     dx = 1; dy = 0;
                     x--; y++;
-                    // Top wall bounce
-                } else if (g.grid[x - 1, y] == 'W') {
-                    // Bounce bal le
+                    // Top wall/enemy bounce
+                } else if (g.grid[x - 1, y] == 'W' || g.grid[x - 1, y] == 'E') {
+                    // Bounce left down
                     dx = 0; dy = 1;
                     x++; y--;
-                } else {
-                    x--; y--;
-                }
-            } else if (dx == 0 && dy == 1) { // bal le
-                                             // Bottom left corner bounce
-                if (g.grid[x + 1, y] == 'W' && g.grid[x, y - 1] == 'W' && g.grid[x + 1, y - 1] == 'W') {
-                    // Bounce jobb fel
-                    dx = 1; dy = 0;
-                    x--; y++;
-                    // Left wall bounce
-                } else if (g.grid[x, y - 1] == 'W') {
-                    // Bounce jobb le
-                    dx = 1; dy = 1;
-                    x++; y++;
-                    // Bottom wall bounce
-                } else if (g.grid[x + 1, y] == 'W') {
-                    // Bounce bal fel
-                    dx = 0; dy = 0;
-                    x--; y--;
-                } else {
-                    x++; y--;
-                }
-            } else if (dx == 1 && dy == 0) { // jobb fel
-                                             // Top right corner bounce
-                if (g.grid[x - 1, y] == 'W' && g.grid[x, y + 1] == 'W' && g.grid[x - 1, y + 1] == 'W') {
-                    // Bounce bal le
-                    dx = 0; dy = 1;
-                    x++; y--;
-                    // Right wall bounce
-                } else if (g.grid[x, y + 1] == 'W') {
-                    // Bounce bal fel
-                    dx = 0; dy = 0;
-                    x--; y--;
-                    // Top wall bounce
-                } else if (g.grid[x - 1, y] == 'W') {
-                    // Bounce jobb le
+                    // Top left corner/enemy bounce
+                } else if (g.grid[x - 1, y - 1] == 'W' || g.grid[x - 1, y - 1] == 'E') {
+                    // Bounce right down
                     dx = 1; dy = 1;
                     x++; y++;
                 } else {
-                    x--; y++;
+                    x--; y--;
                 }
-            } else if (dx == 1 && dy == 1) { // jobb le
-                                             // Bottom right corner bounce
-                if (g.grid[x + 1, y] == 'W' && g.grid[x, y + 1] == 'W' && g.grid[x + 1, y + 1] == 'W') {
+            } else if (dx == 0 && dy == 1) { // left down
+                if (g.grid[x + 1, y - 1] == 'P') {
+                    throw new GameOverException();
+                }
+
+                // Left wall/enemy bounce
+                if (g.grid[x, y - 1] == 'W' || g.grid[x, y - 1] == 'E') {
+                    // Bounce right down
+                    dx = 1; dy = 1;
+                    x++; y++;
+                    // Bottom wall/enemy bounce
+                } else if (g.grid[x + 1, y] == 'W' || g.grid[x + 1, y] == 'E') {
+                    // Bounce left up
+                    dx = 0; dy = 0;
+                    x--; y--;
+                    // Bottom left corner/enemy bounce
+                } else if (g.grid[x + 1, y - 1] == 'W' || g.grid[x + 1, y - 1] == 'E') {
+                    // Bounce right up
+                    dx = 1; dy = 0;
+                    x--; y++;
+                } else {
+                    x++; y--;
+                }
+            } else if (dx == 1 && dy == 0) { // right down
+                if (g.grid[x - 1, y + 1] == 'P') {
+                    throw new GameOverException();
+                }
+                // Right wall/enemy bounce
+                if (g.grid[x, y + 1] == 'W' || g.grid[x, y + 1] == 'E') {
                     // Bounce bal fel
                     dx = 0; dy = 0;
                     x--; y--;
-                    // Bottom wall bounce
-                } else if (g.grid[x + 1, y] == 'W') {
-                    // Bounce jobb fel
-                    dx = 1; dy = 0;
-                    x--; y++;
-                    // Right wall bounce
-                } else if (g.grid[x, y + 1] == 'W') {
-                    // Bounce bal le
+                    // Top wall/enemy bounce
+                } else if (g.grid[x - 1, y] == 'W' || g.grid[x - 1, y] == 'E') {
+                    // Bounce to bottom right
+                    dx = 1; dy = 1;
+                    x++; y++;
+                    // Top right corner/enemy bounce
+                } else if (g.grid[x - 1, y + 1] == 'W' || g.grid[x - 1, y + 1] == 'E') {
+                    // Bounce left down
                     dx = 0; dy = 1;
                     x++; y--;
+                } else {
+                    x--; y++;
+                }
+            } else if (dx == 1 && dy == 1) { // bottom right
+                if (g.grid[x + 1, y + 1] == 'P') {
+                    throw new GameOverException();
+                }
+                // Bottom wall/enemy bounce
+                if (g.grid[x + 1, y] == 'W' || g.grid[x + 1, y] == 'E') {
+                    // Bounce to right up
+                    dx = 1; dy = 0;
+                    x--; y++;
+                // Right wall/enemy bounce
+                } else if (g.grid[x, y + 1] == 'W' || g.grid[x, y + 1] == 'E') {
+                    // Bounce to left down
+                    dx = 0; dy = 1;
+                    x++; y--;
+                // Bottom right corner/enemy bounce
+                } else if (g.grid[x + 1, y + 1] == 'W' || g.grid[x + 1, y + 1] == 'E') {
+                    // Bounce left up
+                    dx = 0; dy = 0;
+                    x--; y--;
                 } else {
                     x++; y++;
                 }
@@ -101,7 +114,7 @@ namespace progpara_xonix {
             g.grid[x, y] = 'E';
         }
         public Rectangle GetPosition() {
-            return new Rectangle(X * 20, Y * 20, 20, 20);
+            return new Rectangle(x * 20, y * 20, 20, 20);
         }
     }
 }
