@@ -30,7 +30,7 @@ namespace progpara_xonix {
 
 
 
-        public Grid(int M, int N) {
+        public Grid(int M, int N, int enemyCount = 4) {
             // Initalize grid
             this.M = M;
             this.N = N;
@@ -49,7 +49,7 @@ namespace progpara_xonix {
             // Create player and enemies
             player = new PlayerAnt(M / 2, 0, this);
             enemies = new List<EnemyAnt>();
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < enemyCount; i++) {
                 enemies.Add(new EnemyAnt(length, width));
             }
         }
