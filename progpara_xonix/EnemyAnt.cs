@@ -26,21 +26,21 @@ namespace progpara_xonix {
                     throw new GameOverException();
                 }
                 // Left wall/enemy bounce
-                if (g.grid[x, y - 1] == 'W' || g.grid[x, y - 1] == 'E') {
+                if ((g.grid[x, y - 1] == 'W' || g.grid[x, y - 1] == 'E') && g.grid[x - 1, y + 1] == ' ') {
                     // Bounce right up
                     dx = 1; dy = 0;
                     x--; y++;
-                    // Top wall/enemy bounce
-                } else if (g.grid[x - 1, y] == 'W' || g.grid[x - 1, y] == 'E') {
+                // Top wall/enemy bounce
+                } else if ((g.grid[x - 1, y] == 'W' || g.grid[x - 1, y] == 'E') && g.grid[x + 1, y - 1] == ' ') {
                     // Bounce left down
                     dx = 0; dy = 1;
                     x++; y--;
-                    // Top left corner/enemy bounce
-                } else if (g.grid[x - 1, y - 1] == 'W' || g.grid[x - 1, y - 1] == 'E') {
+                // Top left corner/enemy bounce
+                } else if ((g.grid[x - 1, y - 1] == 'W' || g.grid[x - 1, y - 1] == 'E') && g.grid[x + 1, y + 1] == ' ') {
                     // Bounce right down
                     dx = 1; dy = 1;
                     x++; y++;
-                } else {
+                } else if(g.grid[x - 1, y - 1] == ' ') {
                     x--; y--;
                 }
             } else if (dx == 0 && dy == 1) { // left down
@@ -49,21 +49,21 @@ namespace progpara_xonix {
                 }
 
                 // Left wall/enemy bounce
-                if (g.grid[x, y - 1] == 'W' || g.grid[x, y - 1] == 'E') {
+                if ((g.grid[x, y - 1] == 'W' || g.grid[x, y - 1] == 'E') && g.grid[x + 1, y + 1] == ' ') {
                     // Bounce right down
                     dx = 1; dy = 1;
                     x++; y++;
-                    // Bottom wall/enemy bounce
-                } else if (g.grid[x + 1, y] == 'W' || g.grid[x + 1, y] == 'E') {
+                // Bottom wall/enemy bounce
+                } else if ((g.grid[x + 1, y] == 'W' || g.grid[x + 1, y] == 'E') && g.grid[x - 1, y - 1] == ' ') {
                     // Bounce left up
                     dx = 0; dy = 0;
                     x--; y--;
-                    // Bottom left corner/enemy bounce
-                } else if (g.grid[x + 1, y - 1] == 'W' || g.grid[x + 1, y - 1] == 'E') {
+                // Bottom left corner/enemy bounce
+                } else if ((g.grid[x + 1, y - 1] == 'W' || g.grid[x + 1, y - 1] == 'E') && g.grid[x - 1, y + 1] == ' ') {
                     // Bounce right up
                     dx = 1; dy = 0;
                     x--; y++;
-                } else {
+                } else if(g.grid[x + 1, y - 1] == ' ') {
                     x++; y--;
                 }
             } else if (dx == 1 && dy == 0) { // right down
@@ -71,21 +71,21 @@ namespace progpara_xonix {
                     throw new GameOverException();
                 }
                 // Right wall/enemy bounce
-                if (g.grid[x, y + 1] == 'W' || g.grid[x, y + 1] == 'E') {
+                if ((g.grid[x, y + 1] == 'W' || g.grid[x, y + 1] == 'E') && g.grid[x - 1, y - 1] == ' ') {
                     // Bounce bal fel
                     dx = 0; dy = 0;
                     x--; y--;
-                    // Top wall/enemy bounce
-                } else if (g.grid[x - 1, y] == 'W' || g.grid[x - 1, y] == 'E') {
+                // Top wall/enemy bounce
+                } else if ((g.grid[x - 1, y] == 'W' || g.grid[x - 1, y] == 'E') && g.grid[x + 1, y + 1] == ' ') {
                     // Bounce to bottom right
                     dx = 1; dy = 1;
                     x++; y++;
-                    // Top right corner/enemy bounce
-                } else if (g.grid[x - 1, y + 1] == 'W' || g.grid[x - 1, y + 1] == 'E') {
+                // Top right corner/enemy bounce
+                } else if ((g.grid[x - 1, y + 1] == 'W' || g.grid[x - 1, y + 1] == 'E') && g.grid[x + 1, y - 1] == ' ') {
                     // Bounce left down
                     dx = 0; dy = 1;
                     x++; y--;
-                } else {
+                } else if(g.grid[x - 1, y + 1] == ' ') {
                     x--; y++;
                 }
             } else if (dx == 1 && dy == 1) { // bottom right
@@ -93,21 +93,21 @@ namespace progpara_xonix {
                     throw new GameOverException();
                 }
                 // Bottom wall/enemy bounce
-                if (g.grid[x + 1, y] == 'W' || g.grid[x + 1, y] == 'E') {
+                if ((g.grid[x + 1, y] == 'W' || g.grid[x + 1, y] == 'E') && g.grid[x - 1, y + 1] == ' ') {
                     // Bounce to right up
                     dx = 1; dy = 0;
                     x--; y++;
                 // Right wall/enemy bounce
-                } else if (g.grid[x, y + 1] == 'W' || g.grid[x, y + 1] == 'E') {
+                } else if ((g.grid[x, y + 1] == 'W' || g.grid[x, y + 1] == 'E') && g.grid[x + 1, y - 1] == ' ') {
                     // Bounce to left down
                     dx = 0; dy = 1;
                     x++; y--;
                 // Bottom right corner/enemy bounce
-                } else if (g.grid[x + 1, y + 1] == 'W' || g.grid[x + 1, y + 1] == 'E') {
+                } else if ((g.grid[x + 1, y + 1] == 'W' || g.grid[x + 1, y + 1] == 'E') && g.grid[x - 1, y - 1] == ' ') {
                     // Bounce left up
                     dx = 0; dy = 0;
                     x--; y--;
-                } else {
+                } else if(g.grid[x + 1, y + 1] == ' ') {
                     x++; y++;
                 }
             }
