@@ -32,13 +32,5 @@ namespace progpara_xonix {
         private void GraphicsBox_MouseEnter(object sender, EventArgs e) {
             graphicsBox.Image = ImageProcessor.AdjustBrightness(graphicsBox.Image, 0.6f);
         }
-
-        private void XonixBoxcredits_MouseLeave(object sender, EventArgs e) {
-            xonixBoxcredits.Image = Resources.MainMenu_xonix;
-        }
-
-        private void XonixBoxcredits_MouseEnter(object sender, EventArgs e) {
-            xonixBoxcredits.Image = ImageProcessor.AdjustBrightness(xonixBoxcredits.Image, 0.6f);
-        }
     }
 }
