@@ -12,6 +12,8 @@ namespace progpara_xonix {
         private PlayerAnt player;
         private List<EnemyAnt> enemies;
         public char[,] grid;
+        public delegate int fnc(int x);
+        fnc IncreaseScore = (x) => (x + 20);
 
         public PlayerAnt Player {
             get { return player; }
@@ -71,7 +73,6 @@ namespace progpara_xonix {
 
         // Flood fill
         public void Fill() {
-            int fillScore = 0;
             foreach (var item in enemies) {
                 this.Drop(item.X, item.Y);
             }
@@ -81,10 +82,9 @@ namespace progpara_xonix {
                         grid[i, j] = ' ';
                     } else {
                         grid[i, j] = 'W';
-                        fillScore += 20;
+                        TotalScore = IncreaseScore(TotalScore);
                     }
                 }
-            TotalScore += fillScore;
         }
     }
 }
