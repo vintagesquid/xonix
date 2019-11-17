@@ -4,16 +4,12 @@ using System.Drawing;
 namespace progpara_xonix
 {
     public class PlayerAnt : Ant {
-        private Rectangle rectPlayer;
         private bool OnEnemyTerritory;
 
-        public Rectangle RectPlayer {
-            get { return rectPlayer; }
-            set { rectPlayer = value; }
-        }
+        public Rectangle RectPlayer { get; set; }
 
         public PlayerAnt(int posX, int posY, Grid g) : base() {
-            rectPlayer = new Rectangle(posX, posY, 20, 20);
+            RectPlayer = new Rectangle(posX, posY, 20, 20);
             OnEnemyTerritory = false;
             //g.grid[posX, posY] = 'P';
         }
@@ -32,7 +28,7 @@ namespace progpara_xonix
                 this.x = posX / 20;
                 this.y = posY / 20;
             }
-            rectPlayer = new Rectangle(posX, posY, 20, 20);
+            RectPlayer = new Rectangle(posX, posY, 20, 20);
         }
     }
 }
