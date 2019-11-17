@@ -15,8 +15,8 @@ namespace progpara_xonix {
             Random r = new Random(Guid.NewGuid().GetHashCode());
             dx = r.Next(0, 1);
             dy = r.Next(0, 1);
-            x = r.Next(1, hossz - 1);
-            y = r.Next(1, szel - 1);
+            x = r.Next(2, hossz - 2);
+            y = r.Next(2, szel - 2);
         }
         // Move the ants
         public void Move(Grid g) {
