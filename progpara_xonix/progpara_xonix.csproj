@@ -84,6 +84,9 @@
     <Compile Include="StartGame.Designer.cs">
       <DependentUpon>StartGame.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Credits.resx">
+      <DependentUpon>Credits.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="GameManager.resx">
       <DependentUpon>GameManager.cs</DependentUpon>
     </EmbeddedResource>

@@ -7,11 +7,38 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using progpara_xonix.Properties;
 
 namespace progpara_xonix {
     public partial class Credits : UserControl {
         public Credits() {
             InitializeComponent();
+        }
+
+    
+
+        private void AlgorithmBox_MouseLeave(object sender, EventArgs e) {
+            algorithmBox.Image = Resources.Credits_algorithm;
+        }
+
+        private void AlgorithmBox_MouseEnter(object sender, EventArgs e) {
+            algorithmBox.Image = ImageProcessor.AdjustBrightness(algorithmBox.Image, 0.6f);
+        }
+
+        private void GraphicsBox_MouseLeave(object sender, EventArgs e) {
+            graphicsBox.Image = Resources.Credits_graphics;
+        }
+
+        private void GraphicsBox_MouseEnter(object sender, EventArgs e) {
+            graphicsBox.Image = ImageProcessor.AdjustBrightness(graphicsBox.Image, 0.6f);
+        }
+
+        private void XonixBoxcredits_MouseLeave(object sender, EventArgs e) {
+            xonixBoxcredits.Image = Resources.MainMenu_xonix;
+        }
+
+        private void XonixBoxcredits_MouseEnter(object sender, EventArgs e) {
+            xonixBoxcredits.Image = ImageProcessor.AdjustBrightness(xonixBoxcredits.Image, 0.6f);
         }
     }
 }

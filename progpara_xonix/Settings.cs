@@ -7,11 +7,60 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using progpara_xonix.Properties;
 
 namespace progpara_xonix {
-    public partial class Settings : UserControl {
-        public Settings() {
+    public partial class SettingsImage : UserControl {
+        public SettingsImage() {
             InitializeComponent();
         }
+
+        private void ResolutionBox_MouseLeave(object sender, EventArgs e) {
+            resolutionBox.Image = Resources.Setting_resolution;
+        }
+
+        private void ResolutionBox_MouseEnter(object sender, EventArgs e) {
+            resolutionBox.Image = ImageProcessor.AdjustBrightness(resolutionBox.Image, 0.6f);
+        }
+
+        private void AudioBox_MouseLeave(object sender, EventArgs e) {
+            audioBox.Image = Resources.Setting_audio_off;
+        }
+        private void AudioBox_MouseEnter(object sender, EventArgs e) {
+            audioBox.Image = ImageProcessor.AdjustBrightness(audioBox.Image, 0.6f);
+        }
+
+        private void AudioBox_Click(object sender, EventArgs e) {
+            if (audioBox.Image == Resources.Setting_audio_off) {
+                audioBox.Image = Resources.Setting_audio_on;
+            } else {
+                audioBox.Image = Resources.Setting_audio_off;
+            }
+        }
+        private void XonixBoxsettings_MouseLeave(object sender, EventArgs e) {
+            xonixBoxsettings.Image = Resources.MainMenu_xonix;
+        }
+
+        private void XonixBoxsettings_MouseEnter(object sender, EventArgs e) {
+            xonixBoxsettings.Image = ImageProcessor.AdjustBrightness(xonixBoxsettings.Image, 0.6f);
+        }
+
+        private void FullscreenBox_MouseLeave(object sender, EventArgs e) {
+            fullscreenBox.Image = Resources.Setting_fullscreen;
+        }
+
+        private void FullscreenBox_MouseEnter(object sender, EventArgs e) {
+            fullscreenBox.Image = ImageProcessor.AdjustBrightness(fullscreenBox.Image, 0.6f);
+        }
+
+        private void ExitButtonsettings_MouseLeave(object sender, EventArgs e) {
+            exitButtonsettings.Image = Resources.PauseScreen_exit;
+        }
+
+        private void ExitButtonsettings_MouseEnter(object sender, EventArgs e) {
+            exitButtonsettings.Image = ImageProcessor.AdjustBrightness(exitButtonsettings.Image, 0.6f);
+        }
     }
+
+        
 }

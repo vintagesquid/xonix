@@ -47,7 +47,6 @@
             this.panel1.Controls.Add(this.settingsBox);
             this.panel1.Controls.Add(this.startGameBox);
             this.panel1.Controls.Add(this.xonixBox);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1920, 1080);
@@ -79,6 +78,7 @@
             this.creditsBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.creditsBox.TabIndex = 3;
             this.creditsBox.TabStop = false;
+            this.creditsBox.Click += new System.EventHandler(this.CreditsBox_Click);
             this.creditsBox.MouseEnter += new System.EventHandler(this.creditsBox_MouseEnter);
             this.creditsBox.MouseLeave += new System.EventHandler(this.creditsBox_MouseLeave);
             // 
@@ -131,11 +131,10 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1920, 1080);
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.Controls.Add(this.panel1);
-
             this.Name = "MainMenu";
-            this.Text = "Form1";
+            this.Size = new System.Drawing.Size(1920, 1080);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.quitBox)).EndInit();

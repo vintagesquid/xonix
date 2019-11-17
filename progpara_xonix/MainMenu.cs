@@ -53,7 +53,7 @@ namespace progpara_xonix {
         }
         private void settingsBox_Click(object sender, EventArgs e) {
             this.Controls.Clear();
-            Settings load = new Settings();
+            SettingsImage load = new SettingsImage();
             this.Controls.Add(load);
             load.Select();
             load.Show();
@@ -82,6 +82,14 @@ namespace progpara_xonix {
             Application.Exit();
         }
 
-
+        private void CreditsBox_Click(object sender, EventArgs e) {
+            
+            this.Controls.Clear();
+            Credits load = new Credits();
+            this.Controls.Add(load);
+            load.Select();
+            load.Show();
+            
+        }
     }
 }
