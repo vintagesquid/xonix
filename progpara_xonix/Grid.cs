@@ -12,10 +12,15 @@ namespace progpara_xonix {
         private PlayerAnt player;
         private List<EnemyAnt> enemies;
         public char[,] grid;
+        private int totalScore;
 
         public PlayerAnt Player {
             get { return player; }
             set { player = value; }
+        }
+
+        public int TotalScore {
+            get { return totalScore; }
         }
 
         public List<Rectangle> EnemiesSpace {
@@ -31,6 +36,7 @@ namespace progpara_xonix {
             this.N = N;
             length = M / 20;
             width = N / 20;
+            totalScore = 0;
             grid = new char[length, width];
             for (int i = 0; i < length; i++) {
                 for (int j = 0; j < width; j++) {
@@ -68,6 +74,7 @@ namespace progpara_xonix {
 
         // Flood fill
         public void Fill() {
+            int fillScore = 0;
             foreach (var item in enemies) {
                 this.Drop(item.X, item.Y);
             }
@@ -77,8 +84,10 @@ namespace progpara_xonix {
                         grid[i, j] = ' ';
                     } else {
                         grid[i, j] = 'W';
+                        fillScore += 20;
                     }
                 }
+            totalScore += fillScore;
         }
     }
 }
