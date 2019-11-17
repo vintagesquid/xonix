@@ -92,26 +92,30 @@ egység mérete 20x20 pixel).
 
 \subsection{Változók}
 \begin{itemize}
-\item M, N: játéktér mérete pixelekben
-\item length, width: játéktér mérete egységekben (1 egység mérete 20x20 pixel)
-\item player: Player hangya
-\item enemies: EnemyAnt lista az ellenséges hangyákról
-  \item grid: Karaktertömb, ami a játéktéret tárolja. A karaktereknek a
-    következő értékeik lehetnek:
-    \begin{itemize}
-      \item: ' ': ellenséges terület
-      \item W: fal
-      \item: P: Player által lefoglalt terület
-      \item: E: Enemy
-      \item T: ideiglenes érték, amit a Fill függvény használ
-    \end{itemize}
+  \item M, N: játéktér mérete pixelekben
+  \item length, width: játéktér mérete egységekben (1 egység mérete 20x20 pixel)
+  \item totalScore: összpontszám
+  \item TotalScore: nyilvánosan elérhető totalScore
+  \item player: Player hangya
+  \item enemies: EnemyAnt lista az ellenséges hangyákról
+  \item grid: Karaktertömb, ami a játéktéret tárolja. A karakterek a következő
+    értékeket vehetik fel:
+  \begin{itemize}
+    \item: ' ': ellenséges terület
+    \item W: fal
+    \item: P: Player által lefoglalt terület
+    \item: E: Enemy
+    \item T: ideiglenes érték, amit a Fill függvény használ
+  \end{itemize}
+  \item enemiesSpace: Ellenség által foglal terület (mint Rectangle lista)
+  \item EnemiesSpace: Nyilvánosan elérhető enemiesSpace
 \end{itemize}
 
 \subsection{Konstruktor}
 A konstruktor átveszi a játékter méretét pixelekben. Ennek a 20-al osztott
 értéke lesz a karaktertömbben eltárolt grid mérete. Ezeket az értékeket
 létrehozza és eltárolja, majd létrehozza a player-t (akit legfelül középre rak),
-majd létrehoz 4 enemy-t.
+majd létrehoz paraméterben kapott számú enemy-t (alapértelmezetten 4).
 
 \subsection{MoveEnemies()}
 Függvény, ami az összes enemy-nek meghívja a Move() függvényét.
@@ -122,7 +126,9 @@ PlayerAnt hívja meg, amikor sikeresen közbezár egy területet.\\
 A függvény minden enemy pozíciójára meghívja a drop függvényt. A Drop függvény
 kitölti az enemy-t által lefoglalt területet T betűkkel, rekurzív függvényhívás
 segítségével. Majd a Fill függvény kicseréli a T betűket ' '-re, a ' '-ket meg
-W-re.
+W-re.\\
+A végén kiszámol egy részpontszámot (minden lefoglalt egység 20 pontot ér). Ezt
+a részpontszámot hozzádja az összpontszámhoz.
 
 \subsection{Drop()}
 Segédfüggvény a Fill-nek, hogy ki tudja könnyedén tölteni a player által
