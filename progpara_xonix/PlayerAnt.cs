@@ -14,16 +14,16 @@ namespace progpara_xonix
             //g.grid[posX, posY] = 'P';
         }
 
-        public void Move(int posX, int posY, Grid g) {
-            if(g.grid[posX / 20, posY / 20] == 'P') {
+        public void Move(int posX, int posY, Grid grid) {
+            if(grid[posX / 20, posY / 20] == 'P') {
                 throw new GameOverException();
             }
-            if(g.grid[posX / 20, posY / 20] == 'W' && this.OnEnemyTerritory == true) {
-                g.Fill();
+            if(grid[posX / 20, posY / 20] == 'W' && this.OnEnemyTerritory == true) {
+                grid.Fill();
                 this.OnEnemyTerritory = false;
             }
-            if(g.grid[posX / 20, posY / 20] == ' ') {
-                g.grid[posX / 20, posY / 20] = 'P';
+            if(grid[posX / 20, posY / 20] == ' ') {
+                grid[posX / 20, posY / 20] = 'P';
                 this.OnEnemyTerritory = true;
                 this.x = posX / 20;
                 this.y = posY / 20;

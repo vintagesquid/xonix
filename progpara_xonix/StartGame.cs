@@ -39,15 +39,15 @@ namespace progpara_xonix {
             // Draw Map
             for (int i = 0; i < 1920; i += 20) {
                 for (int j = 0; j < 1000; j += 20) {
-                    if (map.grid[(i / 20), (j / 20)] == 'W') {
+                    if (map[(i / 20), (j / 20)] == 'W') {
                         Rectangle playerTerriotryRectangles = new Rectangle(i, j, 20, 20);
                         e.Graphics.FillRectangle(playerTerritoryBrush, playerTerriotryRectangles);
                     }
-                    if (map.grid[(i / 20), (j / 20)] == ' ') {
+                    if (map[(i / 20), (j / 20)] == ' ') {
                         Rectangle enemyter = new Rectangle(i, j, 20, 20);
                         e.Graphics.FillRectangle(enemyTerritoryBrush, enemyter);
                     }
-                    if (map.grid[(i / 20), (j / 20)] == 'P') {
+                    if (map[(i / 20), (j / 20)] == 'P') {
                         Rectangle enemyter = new Rectangle(i, j, 20, 20);
                         e.Graphics.FillRectangle(streakBrush, enemyter);
                     }

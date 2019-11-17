@@ -11,7 +11,13 @@ namespace progpara_xonix {
         protected int length, width;
         private PlayerAnt player;
         private List<EnemyAnt> enemies;
-        public char[,] grid;
+
+        private char[,] grid;
+        public char this[int index1, int index2] {
+            get { return grid[index1, index2]; }
+            set { grid[index1, index2] = value; }
+        }
+
         public delegate int fnc(int x);
         fnc IncreaseScore = (x) => (x + 20);
 
