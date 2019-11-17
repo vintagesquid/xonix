@@ -1,0 +1,138 @@
+\documentclass[]{hitec}
+\usepackage{graphics}
+
+%\usepackage{geometry}
+% \geometry{
+% a4paper,
+% total={170mm,257mm},
+% left=20mm,
+% top=20mm,
+% }
+
+\title{Xonix}
+\author{Author}
+\confidential{Confidendial}
+
+\begin{document}
+\maketitle
+% Tartalomjegyzék
+\renewcommand{\contentsname}{Tartalomjegyzék}
+\tableofcontents
+\pagebreak
+
+\section{Ant osztály}
+\subsection{Változók}
+\begin{itemize}
+  \item x: Hangya x koordinátája a Grid-en
+  \item y: Hangya y koordinátája a Grid-en
+\end{itemize}
+
+\section{EnemyAnt osztály}
+\subsection{Változók}
+\begin{itemize}
+  \item X: Hangya nyilvánosan elérhető x változója
+  \item Y: Hangya nyilvánosan elérhető y változója
+  \item dx: Hangya iránya az x tengelyen
+    \begin{itemize}
+      \item 0: balra
+      \item 1: jobbra
+    \end{itemize}
+  \item dy: Hangya iránya az y tengelyen
+    \begin{itemize}
+      \item 0: fel
+      \item 1: le
+    \end{itemize}
+\end{itemize}
+  
+\subsection{Konstruktor}
+A konstruktor paraméterben átveszi a pálya méretét, majd véletlenszerű helyen
+elhelyezi magát (A konstruktor feltételezi, hogy a Grid körül egy 2 egységnyi
+széles fal található). Ezután elindítja magát véletlen irányba.
+
+\subsection{Move()}
+A Move függvény mozgatja a hangyát az iránya alapján. Amennyiben a hangya falba
+vagy másik hangyába ütközik, a függvény megváltoztatja az irányát. \\
+Amennyiben a hangya ütközik a Player által húzott vonallal, a függvény egy
+GameOverException-t dob, amit a StartGame kap el.
+
+\subsection{GetPosition()}
+Segéd függvény a játéktér kirajzolásához. A függvény egy Rectangle objektumot ad
+vissza a hangya pozíciójával. A függvény feltételezi, hogy 1 egység mérete 20x20
+pixel.
+
+\section{PlayerAnt osztály}
+
+\subsection{Változók}
+\begin{itemize}
+  \item rectPlayer: A Player Rectangle-je a játéktéren.
+  \item RectPlayer: Player nyilvánosan elérhető rectPlayer-je
+  \item OnEnemyTerritory: Azt mondja meg, hogy a Player az ellenség területén
+    van, vagy nem
+\end{itemize}
+
+\subsection{Konstruktor}
+A konstruktor létrehozza a Player Rectangle-jét. A konstruktor feltételezi, hogy
+a paraméterben megadott pozíció nem ellengéges területen van.
+
+\subsection{Move()}
+A Move függvény mozgatja a Player-t a megadott pozícióra. Amennyiben az új
+pozíción a Player elhelyezett ellenséges területen lefoglalt pozíciót (azaz
+ütközik saját magával), egy GameOverException keletkezik, amit a StartGame kap
+el.\\
+Amennyiben az új pozíción egy fal szerepel, és a Player eddig ellenséges
+területen mozgott (vagyis OnEnemyTerritory értéke true), akkor a függvény
+meghívja a Grid Fill függvényét, hogy betöltse a Player által lefoglalt
+területet.\\
+Amennyiben az új pozíció ellenséges területen van, a függvény lefoglalja azt a
+területet, és az OnEnemyTerritory értékét true-ra állítja.\\
+Végül a függvény frissíti a playerRect értékét (ez a művelet feltételezi, hogy 1
+egység mérete 20x20 pixel).
+
+\section{Grid osztály}
+
+\subsection{Változók}
+\begin{itemize}
+\item M, N: játéktér mérete pixelekben
+\item length, width: játéktér mérete egységekben (1 egység mérete 20x20 pixel)
+\item player: Player hangya
+\item enemies: EnemyAnt lista az ellenséges hangyákról
+  \item grid: Karaktertömb, ami a játéktéret tárolja. A karaktereknek a
+    következő értékeik lehetnek:
+    \begin{itemize}
+      \item: ' ': ellenséges terület
+      \item W: fal
+      \item: P: Player által lefoglalt terület
+      \item: E: Enemy
+      \item T: ideiglenes érték, amit a Fill függvény használ
+    \end{itemize}
+\end{itemize}
+
+\subsection{Konstruktor}
+A konstruktor átveszi a játékter méretét pixelekben. Ennek a 20-al osztott
+értéke lesz a karaktertömbben eltárolt grid mérete. Ezeket az értékeket
+létrehozza és eltárolja, majd létrehozza a player-t (akit legfelül középre rak),
+majd létrehoz 4 enemy-t.
+
+\subsection{MoveEnemies()}
+Függvény, ami az összes enemy-nek meghívja a Move() függvényét.
+
+\subsection{Fill()}
+Függvény, ami kitölti a player által közbezárt területet. Ezt a függvényt a
+PlayerAnt hívja meg, amikor sikeresen közbezár egy területet.\\
+A függvény minden enemy pozíciójára meghívja a drop függvényt. A Drop függvény
+kitölti az enemy-t által lefoglalt területet T betűkkel, rekurzív függvényhívás
+segítségével. Majd a Fill függvény kicseréli a T betűket ' '-re, a ' '-ket meg
+W-re.
+
+\subsection{Drop()}
+Segédfüggvény a Fill-nek, hogy ki tudja könnyedén tölteni a player által
+közbezárt területet. A Drop függvény lefoglalja azt a területet, amiben az enemy
+tartózkodik, ugyanis azt a területet nem szabad lefoglalni.
+
+\section{MainMenu osztály}
+
+\section{Settings osztály}
+
+\section{StartGame osztály}
+
+\end{document}
