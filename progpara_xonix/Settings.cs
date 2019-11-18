@@ -24,16 +24,16 @@ namespace progpara_xonix {
         }
 
         private void AudioBox_MouseLeave(object sender, EventArgs e) {
-            audioBox.Image = Resources.Setting_audio_off;
+           audioBox.Image = Resources.Setting_audio_off;
         }
         private void AudioBox_MouseEnter(object sender, EventArgs e) {
             audioBox.Image = ImageProcessor.AdjustBrightness(audioBox.Image, 0.6f);
         }
 
         private void AudioBox_Click(object sender, EventArgs e) {
-            if (audioBox.Image == Resources.Setting_audio_off) {
+           if (audioBox.Image == Resources.Setting_audio_off) {
                 audioBox.Image = Resources.Setting_audio_on;
-            } else {
+           } else {
                 audioBox.Image = Resources.Setting_audio_off;
             }
         }
@@ -52,14 +52,7 @@ namespace progpara_xonix {
         private void FullscreenBox_MouseEnter(object sender, EventArgs e) {
             fullscreenBox.Image = ImageProcessor.AdjustBrightness(fullscreenBox.Image, 0.6f);
         }
-
-        private void ExitButtonsettings_MouseLeave(object sender, EventArgs e) {
-            exitButtonsettings.Image = Resources.PauseScreen_exit;
-        }
-
-        private void ExitButtonsettings_MouseEnter(object sender, EventArgs e) {
-            exitButtonsettings.Image = ImageProcessor.AdjustBrightness(exitButtonsettings.Image, 0.6f);
-        }
+                
 
         private void SettingsImage_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e) {
             if (e.KeyData == Keys.Escape) {
@@ -69,6 +62,22 @@ namespace progpara_xonix {
                 load.Select();
                 load.Show();
             }
+        }
+
+        private void ExitBoxsettings_MouseLeave(object sender, EventArgs e) {
+            exitBoxsettings.Image = Resources.PauseScreen_exit;
+        }
+
+        private void ExitBoxsettings_MouseEnter(object sender, EventArgs e) {
+            exitBoxsettings.Image = ImageProcessor.AdjustBrightness(exitBoxsettings.Image, 0.6f);
+        }
+
+        private void ExitBoxsettings_Click(object sender, EventArgs e) {
+            this.Controls.Clear();
+            MainMenu load = new MainMenu();
+            this.Controls.Add(load);
+            load.Select();
+            load.Show();
         }
     }
 

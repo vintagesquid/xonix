@@ -27,9 +27,11 @@
             this.lineBox = new System.Windows.Forms.PictureBox();
             this.graphicsBox = new System.Windows.Forms.PictureBox();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            this.exitBoxcredits = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.algorithmBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lineBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.graphicsBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.exitBoxcredits)).BeginInit();
             this.SuspendLayout();
             // 
             // algorithmBox
@@ -72,11 +74,27 @@
             this.graphicsBox.MouseEnter += new System.EventHandler(this.GraphicsBox_MouseEnter);
             this.graphicsBox.MouseLeave += new System.EventHandler(this.GraphicsBox_MouseLeave);
             // 
+            // exitBoxcredits
+            // 
+            this.exitBoxcredits.BackColor = System.Drawing.Color.Transparent;
+            this.exitBoxcredits.Image = global::progpara_xonix.Properties.Resources.PauseScreen_exit;
+            this.exitBoxcredits.Location = new System.Drawing.Point(938, 920);
+            this.exitBoxcredits.Margin = new System.Windows.Forms.Padding(0);
+            this.exitBoxcredits.Name = "exitBoxcredits";
+            this.exitBoxcredits.Size = new System.Drawing.Size(53, 22);
+            this.exitBoxcredits.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.exitBoxcredits.TabIndex = 10;
+            this.exitBoxcredits.TabStop = false;
+            this.exitBoxcredits.Click += new System.EventHandler(this.ExitBoxcredits_Click);
+            this.exitBoxcredits.MouseEnter += new System.EventHandler(this.ExitBoxcredits_MouseEnter);
+            this.exitBoxcredits.MouseLeave += new System.EventHandler(this.ExitBoxcredits_MouseLeave);
+            // 
             // Credits
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::progpara_xonix.Properties.Resources.background;
+            this.Controls.Add(this.exitBoxcredits);
             this.Controls.Add(this.graphicsBox);
             this.Controls.Add(this.lineBox);
             this.Controls.Add(this.algorithmBox);
@@ -87,6 +105,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.algorithmBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lineBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.graphicsBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.exitBoxcredits)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -97,5 +116,6 @@
         private System.Windows.Forms.PictureBox lineBox;
         private System.Windows.Forms.PictureBox graphicsBox;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
+        private System.Windows.Forms.PictureBox exitBoxcredits;
     }
 }

@@ -27,12 +27,12 @@
             this.audioBox = new System.Windows.Forms.PictureBox();
             this.xonixBoxsettings = new System.Windows.Forms.PictureBox();
             this.fullscreenBox = new System.Windows.Forms.PictureBox();
-            this.exitButtonsettings = new System.Windows.Forms.PictureBox();
+            this.exitBoxsettings = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.resolutionBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.audioBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xonixBoxsettings)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fullscreenBox)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.exitButtonsettings)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.exitBoxsettings)).BeginInit();
             this.SuspendLayout();
             // 
             // resolutionBox
@@ -93,27 +93,27 @@
             this.fullscreenBox.MouseEnter += new System.EventHandler(this.FullscreenBox_MouseEnter);
             this.fullscreenBox.MouseLeave += new System.EventHandler(this.FullscreenBox_MouseLeave);
             // 
-            // exitButtonsettings
+            // exitBoxsettings
             // 
-            this.exitButtonsettings.BackColor = System.Drawing.Color.Transparent;
-            this.exitButtonsettings.Cursor = System.Windows.Forms.Cursors.HSplit;
-            this.exitButtonsettings.Image = global::progpara_xonix.Properties.Resources.PauseScreen_exit;
-            this.exitButtonsettings.Location = new System.Drawing.Point(936, 705);
-            this.exitButtonsettings.Name = "exitButtonsettings";
-            this.exitButtonsettings.Size = new System.Drawing.Size(53, 22);
-            this.exitButtonsettings.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.exitButtonsettings.TabIndex = 8;
-            this.exitButtonsettings.TabStop = false;
-            this.exitButtonsettings.Visible = false;
-            this.exitButtonsettings.MouseEnter += new System.EventHandler(this.ExitButtonsettings_MouseEnter);
-            this.exitButtonsettings.MouseLeave += new System.EventHandler(this.ExitButtonsettings_MouseLeave);
+            this.exitBoxsettings.BackColor = System.Drawing.Color.Transparent;
+            this.exitBoxsettings.Image = global::progpara_xonix.Properties.Resources.PauseScreen_exit;
+            this.exitBoxsettings.Location = new System.Drawing.Point(938, 706);
+            this.exitBoxsettings.Margin = new System.Windows.Forms.Padding(0);
+            this.exitBoxsettings.Name = "exitBoxsettings";
+            this.exitBoxsettings.Size = new System.Drawing.Size(53, 22);
+            this.exitBoxsettings.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            this.exitBoxsettings.TabIndex = 7;
+            this.exitBoxsettings.TabStop = false;
+            this.exitBoxsettings.Click += new System.EventHandler(this.ExitBoxsettings_Click);
+            this.exitBoxsettings.MouseEnter += new System.EventHandler(this.ExitBoxsettings_MouseEnter);
+            this.exitBoxsettings.MouseLeave += new System.EventHandler(this.ExitBoxsettings_MouseLeave);
             // 
             // SettingsImage
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackgroundImage = global::progpara_xonix.Properties.Resources.background;
-            this.Controls.Add(this.exitButtonsettings);
+            this.Controls.Add(this.exitBoxsettings);
             this.Controls.Add(this.fullscreenBox);
             this.Controls.Add(this.xonixBoxsettings);
             this.Controls.Add(this.audioBox);
@@ -125,7 +125,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.audioBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xonixBoxsettings)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fullscreenBox)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.exitButtonsettings)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.exitBoxsettings)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -137,6 +137,6 @@
         private System.Windows.Forms.PictureBox audioBox;
         private System.Windows.Forms.PictureBox xonixBoxsettings;
         private System.Windows.Forms.PictureBox fullscreenBox;
-        private System.Windows.Forms.PictureBox exitButtonsettings;
+        private System.Windows.Forms.PictureBox exitBoxsettings;
     }
 }
