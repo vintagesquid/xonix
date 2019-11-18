@@ -64,6 +64,16 @@ namespace progpara_xonix {
             load.Select();
             load.Show();
         }
+
+        private void SelectDifficulty_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e) {
+            if (e.KeyData == Keys.Escape) {
+                this.Controls.Clear();
+                MainMenu load = new MainMenu();
+                this.Controls.Add(load);
+                load.Select();
+                load.Show();
+            }
+        }
     }
 
 

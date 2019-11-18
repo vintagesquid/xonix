@@ -83,6 +83,7 @@
             this.Controls.Add(this.easyBox);
             this.Name = "SelectDifficulty";
             this.Size = new System.Drawing.Size(1920, 1080);
+            this.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.SelectDifficulty_PreviewKeyDown);
             ((System.ComponentModel.ISupportInitialize)(this.hardBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.mediumBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.easyBox)).EndInit();
