@@ -19,7 +19,7 @@ namespace progpara_xonix {
         }
 
         public delegate int fnc(int x);
-        fnc IncreaseScore = (x) => (x + 20);
+        fnc IncreaseScore = (x) => (x + 2);
 
         public PlayerAnt Player {
             get { return player; }
@@ -91,6 +91,25 @@ namespace progpara_xonix {
                         TotalScore = IncreaseScore(TotalScore);
                     }
                 }
+        }
+
+        public float mapCoverage() {
+            float playerTerritoryCounter = 0;
+            float enemyTerritoryCounter = 0;
+            length = this.M / 20;
+            width = this.N / 20;
+            for (int i = 0; i < length; i++) {
+                for (int j = 0; j < width; j++) {
+                    if (i == 0 || j == 0 || i == length - 1 || j == width - 1) ;
+                    else if (i == 1 || j == 1 || i == length - 2 || j == width - 2) ;
+                    else if (grid[i, j] == 'W') {
+                        playerTerritoryCounter++;
+                    } else if (grid[i, j] == ' ' || grid[i, j] == 'P' || grid[i, j] == 'E') {
+                        enemyTerritoryCounter++;
+                    }
+                }
+            }
+            return ((playerTerritoryCounter) / (playerTerritoryCounter + enemyTerritoryCounter)) * 100;
         }
     }
 }
