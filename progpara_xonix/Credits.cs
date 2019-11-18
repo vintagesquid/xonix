@@ -32,5 +32,23 @@ namespace progpara_xonix {
         private void GraphicsBox_MouseEnter(object sender, EventArgs e) {
             graphicsBox.Image = ImageProcessor.AdjustBrightness(graphicsBox.Image, 0.6f);
         }
+
+        private void Credits_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e) {
+            
+            // TODO: show pause screen
+            if (e.KeyData == Keys.Escape) {
+                
+            }
+        }
+
+        private void Credits_PreviewKeyDown_1(object sender, PreviewKeyDownEventArgs e) {
+            if (e.KeyData == Keys.Escape) {
+                this.Controls.Clear();
+                MainMenu load = new MainMenu();
+                this.Controls.Add(load);
+                load.Select();
+                load.Show();
+            }
+        }
     }
 }

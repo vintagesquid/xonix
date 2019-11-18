@@ -60,6 +60,16 @@ namespace progpara_xonix {
         private void ExitButtonsettings_MouseEnter(object sender, EventArgs e) {
             exitButtonsettings.Image = ImageProcessor.AdjustBrightness(exitButtonsettings.Image, 0.6f);
         }
+
+        private void SettingsImage_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e) {
+            if (e.KeyData == Keys.Escape) {
+                this.Controls.Clear();
+                MainMenu load = new MainMenu();
+                this.Controls.Add(load);
+                load.Select();
+                load.Show();
+            }
+        }
     }
 
         

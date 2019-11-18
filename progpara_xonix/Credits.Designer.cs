@@ -26,6 +26,7 @@
             this.algorithmBox = new System.Windows.Forms.PictureBox();
             this.lineBox = new System.Windows.Forms.PictureBox();
             this.graphicsBox = new System.Windows.Forms.PictureBox();
+            this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             ((System.ComponentModel.ISupportInitialize)(this.algorithmBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.lineBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.graphicsBox)).BeginInit();
@@ -82,6 +83,7 @@
             this.Cursor = System.Windows.Forms.Cursors.Default;
             this.Name = "Credits";
             this.Size = new System.Drawing.Size(1920, 1080);
+            this.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.Credits_PreviewKeyDown_1);
             ((System.ComponentModel.ISupportInitialize)(this.algorithmBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.lineBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.graphicsBox)).EndInit();
@@ -94,5 +96,6 @@
         private System.Windows.Forms.PictureBox algorithmBox;
         private System.Windows.Forms.PictureBox lineBox;
         private System.Windows.Forms.PictureBox graphicsBox;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
     }
 }

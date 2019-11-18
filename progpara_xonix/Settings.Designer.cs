@@ -120,6 +120,7 @@
             this.Controls.Add(this.resolutionBox);
             this.Name = "SettingsImage";
             this.Size = new System.Drawing.Size(1920, 1080);
+            this.PreviewKeyDown += new System.Windows.Forms.PreviewKeyDownEventHandler(this.SettingsImage_PreviewKeyDown);
             ((System.ComponentModel.ISupportInitialize)(this.resolutionBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.audioBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.xonixBoxsettings)).EndInit();
