@@ -72,6 +72,12 @@
     <Compile Include="PlayerAnt.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SelectDifficulty.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="SelectDifficulty.Designer.cs">
+      <DependentUpon>SelectDifficulty.cs</DependentUpon>
+    </Compile>
     <Compile Include="Settings.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -103,6 +109,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="SelectDifficulty.resx">
+      <DependentUpon>SelectDifficulty.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Settings.resx">
       <DependentUpon>Settings.cs</DependentUpon>
     </EmbeddedResource>
@@ -169,6 +178,15 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\StartGame\PauseScreen_time.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SelectDiffuculty\SelectDifficulty_easy.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SelectDiffuculty\SelectDifficulty_hard.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SelectDiffuculty\SelectDifficulty_medium.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

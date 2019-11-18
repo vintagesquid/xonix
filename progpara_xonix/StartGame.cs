@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using progpara_xonix.Properties;
+using System;
+using System.Diagnostics;
 using System.Drawing;
-using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Drawing.Drawing2D;
-using System.Threading;
-using System.Drawing.Imaging;
-using progpara_xonix.Properties;
 
 namespace progpara_xonix {
     public partial class StartGame : UserControl {
@@ -18,22 +10,29 @@ namespace progpara_xonix {
         private int y = 0;
         private int xMove = 0;
         private int yMove = 0;
+        private int numberOfEnemies = 0;
+        private int prevScore = 0;
 
-        private bool isPaused = false;
-        public StartGame() {
-            
+        private Stopwatch stopwatch = new Stopwatch();
+        private Grid map;
+
+        public StartGame(int numberOfEnemies, int totalScore = 0) {
+            this.prevScore += totalScore;
+            this.numberOfEnemies = numberOfEnemies;
             InitializeComponent();
+
+            map = new Grid(1920, 1000, numberOfEnemies);
+            stopwatch.Start();
         }
 
+
         
-        Grid map = new Grid(1920, 1000);
         private void StartGame_Paint(object sender, PaintEventArgs e) {
-            
             this.DoubleBuffered = true; // to prevent screen flickering
 
             Brush playerTerritoryBrush = new SolidBrush(Color.FromArgb(255, 220, 220, 220));
             Brush enemyTerritoryBrush = new SolidBrush(Color.FromArgb(255, 166, 166, 166));
-            Brush streakBrush = new SolidBrush(Color.FromArgb(80, 205, 53, 85));
+            Brush streakBrush = new SolidBrush(Color.FromArgb(125, 243, 85, 136));
 
 
             // Draw Map
@@ -54,7 +53,7 @@ namespace progpara_xonix {
                 }
             }
 
-            
+
             // Draw enemies
             foreach (var rect in map.EnemiesSpace) {
                 Image enemyImage = new Bitmap(progpara_xonix.Properties.Resources.StartGame_enemy);
@@ -66,6 +65,7 @@ namespace progpara_xonix {
             Image playerImage = new Bitmap(progpara_xonix.Properties.Resources.StartGame_player);
             TextureBrush playerBrush = new TextureBrush(playerImage);
             e.Graphics.FillRectangle(playerBrush, map.Player.RectPlayer);
+
         }
 
         private void StartGame_PreviewKeyDown(object sender, PreviewKeyDownEventArgs e) {
@@ -88,44 +88,38 @@ namespace progpara_xonix {
             }
             // TODO: show pause screen
             if (e.KeyData == Keys.Escape) {
-                if (isPaused) {
-                    playerTimer.Start();
-                    enemyTimer.Start();
-                    pauseScreenPanel.Visible = false;
-                    resumeButton.Visible = false;
-                    restartButton.Visible = false;
-                    exitButton.Visible = false;
-                    isPaused = false;
-                } else {
-                    freezeGame();
-                    resumeButton.Visible = true;
-                    restartButton.Visible = true;
-                    exitButton.Visible = true;
-                    isPaused = true;
-                }
+                togglePauseScreen();
             }
         }
 
         private void freezeGame() {
             playerTimer.Stop();
             enemyTimer.Stop();
-            pauseScreenPanel.Visible = true;
+            remainingTime.Stop();
+            stopwatch.Stop();
         }
+
+        private void togglePauseScreen() {
+            pauseScreenPanel.Visible = !pauseScreenPanel.Visible;
+            if (pauseScreenPanel.Visible) {
+                freezeGame();
+            } else {
+                playerTimer.Start();
+                enemyTimer.Start();
+                remainingTime.Start();
+                stopwatch.Start();
+            }
+
+        }
+
+
         private void playerTimer_Tick(object sender, EventArgs e) {
             this.playerTimer.Interval = 18;
             // Player movement
             try {
                 map.Player.Move(x, y, map);
             } catch (GameOverException) {
-                //TODO: show game over screen
-                //Application.Exit();
-                freezeGame();
-                exitButton.Location = new System.Drawing.Point(90, 145);
-                exitButton.Visible = true;
-                restartButton.Location = new System.Drawing.Point(62, 87);
-                restartButton.Visible = true;
-                score.Visible = true;
-                time.Visible = true;
+                showGameOverScreen();
 
             }
 
@@ -136,25 +130,51 @@ namespace progpara_xonix {
                 y += yMove;
             }
 
-
-            // FOR DEBUG ONLY
-            textBox1.Text = x.ToString();
-            textBox2.Text = y.ToString();
-            textBox3.Text = map.EnemiesSpace.Count.ToString();
-
-
-            Invalidate(); // to redraw
         }
 
-
-        //TODO: get dificculty
         private void enemyTimer_Tick(object sender, EventArgs e) {
+            scoreLabel.Text = (prevScore + map.TotalScore).ToString();
+            timeLabel.Text = "NOT YET";
             // Enemy movement
-            this.enemyTimer.Interval = 20;
-            map.MoveEnemies();
-            //Invalidate();
+            if (numberOfEnemies == 2) {
+                this.enemyTimer.Interval = 20;
+            } else if (numberOfEnemies == 4) {
+                this.enemyTimer.Interval = 18;
+            } else if (numberOfEnemies == 6) {
+                this.enemyTimer.Interval = 15;
+            }
+            try {
+                map.MoveEnemies();
+            } catch (GameOverException) {
+                showGameOverScreen();
+            }
+            Invalidate(); // to redraw
+
         }
 
+
+        private void remainingTime_Tick(object sender, EventArgs e) {
+            int StartTime = 90;
+            int RemaingTime = StartTime - ((int)stopwatch.ElapsedMilliseconds / 1000);
+           
+            int totalScore = prevScore + map.TotalScore;
+
+            mapCoverageLabel.Text = Math.Round(map.mapCoverage(), 2).ToString() + "%";
+            totalScoreLabel.Text = totalScore.ToString();
+            remainingTimeLabel.Text = RemaingTime.ToString();
+
+            if (RemaingTime == 0) {
+                showGameOverScreen();
+            }
+            if (map.mapCoverage() >= 65) {
+                freezeGame();
+                this.Controls.Clear();
+                StartGame load = new StartGame(numberOfEnemies, totalScore);
+                this.Controls.Add(load);
+                load.Select();
+                load.Show();
+            }
+        }
 
         //
         // Pause Screen
@@ -167,13 +187,7 @@ namespace progpara_xonix {
             resumeButton.Image = Resources.PauseScreen_resume;
         }
         private void resume_Click_1(object sender, EventArgs e) {
-            playerTimer.Start();
-            enemyTimer.Start();
-            pauseScreenPanel.Visible = false;
-            resumeButton.Visible = false;
-            restartButton.Visible = false;
-            exitButton.Visible = false;
-            isPaused = false;
+            togglePauseScreen();
         }
         // restartButton
         private void restartButton_MouseEnter(object sender, EventArgs e) {
@@ -185,7 +199,7 @@ namespace progpara_xonix {
         }
         private void restartButton_Click(object sender, EventArgs e) {
             this.Controls.Clear();
-            StartGame load = new StartGame();
+            StartGame load = new StartGame(numberOfEnemies);
             this.Controls.Add(load);
             load.Select();
             load.Show();
@@ -198,7 +212,6 @@ namespace progpara_xonix {
             exitButton.Image = Resources.PauseScreen_exit;
         }
         private void exitButton_Click(object sender, EventArgs e) {
-            //Application.Exit();
             this.Controls.Clear();
             MainMenu load = new MainMenu();
             this.Controls.Add(load);
@@ -206,9 +219,21 @@ namespace progpara_xonix {
             load.Show();
         }
 
+
         //
         // GameOver screen
         //
+        private void showGameOverScreen() {
+            pauseScreenPanel.Visible = true;
+            resumeButton.Visible = false;
+            exitButton.Location = new System.Drawing.Point(90, 145);
+            restartButton.Location = new System.Drawing.Point(62, 87);
+            score.Visible = true;
+            scoreLabel.Visible = true;
+            time.Visible = true;
+            timeLabel.Visible = true;
 
+            freezeGame();
+        }
     }
 }

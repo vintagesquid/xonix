@@ -12,7 +12,6 @@ using progpara_xonix.Properties;
 
 namespace progpara_xonix {
     public partial class MainMenu : UserControl {
-        //ImageProcessor imageProcessor = new ImageProcessor();
         public MainMenu() {
             InitializeComponent();
         }
@@ -37,7 +36,7 @@ namespace progpara_xonix {
         }
         private void startGameBox_Click(object sender, EventArgs e) {
             this.Controls.Clear();
-            StartGame load = new StartGame();
+            SelectDifficulty load = new SelectDifficulty();
             this.Controls.Add(load);
             load.Select();
             load.Show();

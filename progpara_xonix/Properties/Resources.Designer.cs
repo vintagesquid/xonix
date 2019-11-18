@@ -203,6 +203,36 @@ namespace progpara_xonix.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap SelectDifficulty_easy {
+            get {
+                object obj = ResourceManager.GetObject("SelectDifficulty_easy", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap SelectDifficulty_hard {
+            get {
+                object obj = ResourceManager.GetObject("SelectDifficulty_hard", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap SelectDifficulty_medium {
+            get {
+                object obj = ResourceManager.GetObject("SelectDifficulty_medium", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Setting_audio_off {
             get {
                 object obj = ResourceManager.GetObject("Setting_audio_off", resourceCulture);
