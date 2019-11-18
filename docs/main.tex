@@ -7,10 +7,60 @@
 % total={170mm,257mm},
 % left=20mm,
 % top=20mm,
-% }
+% 2}
+
+\makeatletter
+  \renewcommand\maketitle{\par
+  \begingroup
+    \renewcommand\thefootnote{\@fnsymbol\c@footnote}%
+    \def\@makefnmark{\rlap{\@textsuperscript{\normalfont\@thefnmark}}}%
+    \long\def\@makefntext##1{\parindent 1em\noindent
+            \hb@xt@1.8em{%
+                \hss\@textsuperscript{\normalfont\@thefnmark}}##1}%
+      \newpage
+      \global\@topnum\z@   % Prevents figures from going at top of page.
+      \@maketitle
+   \thispagestyle{empty}\@thanks
+  \endgroup
+
+  \setcounter{footnote}{0}%
+  \global\let\thanks\relax
+  \global\let\maketitle\relax
+  \global\let\@maketitle\relax
+  \global\let\@thanks\@empty
+  \global\let\@date\@empty
+  \global\let\title\relax
+  \global\let\author\relax
+  \global\let\date\relax
+  \global\let\and\relax
+}
+  \def\@maketitle{%
+    \newpage
+    \null
+    \hbox to\linewidth{\hss\hbox to\fullwidth{\makebox[\fullwidth][c]{\@tconfidential}}}
+    \longthickrule\vskip1.5em%
+    {\secshape \parskip\z@ \parindent\z@
+    \Large\bfseries \@title \par}%
+    \vskip1.5em\longthickrule\vskip1.5em%
+    {\normalsize
+      \lineskip .5em%
+      \begin{flushright}%
+        {\slshape\authorextra\@tcompany\par}
+        \vskip 1em%
+        {\unidata}
+        \vskip 1em%
+        {\@date}%
+      \end{flushright}\par}%
+    \vskip 1.5em}
+
+\makeatother
 
 \title{Xonix}
 \author{Bolemányi István, Ducsai Bálint, Tóth Attila, Vas Richárd}
+\newcommand{\authorextra}{Bolemányi István (GBTZI7), Ducsai Bálint (A0E5GK),
+  Tóth Attila (NMERJC), \\Vas Richárd (RD7HQU)}
+\newcommand{\unidata}{Neumann János Egyetem GAMF kar, Informatikai tanszék, \\
+  Programozási paradigmák és technikák}
 \date{2019. 11. 19.}
 
 \begin{document}
@@ -94,8 +144,7 @@ egység mérete 20x20 pixel).
 \begin{itemize}
   \item M, N: játéktér mérete pixelekben
   \item length, width: játéktér mérete egységekben (1 egység mérete 20x20 pixel)
-  \item totalScore: összpontszám
-  \item TotalScore: nyilvánosan elérhető totalScore
+  \item TotalScore: összpontszám
   \item player: Player hangya
   \item enemies: EnemyAnt lista az ellenséges hangyákról
   \item grid: Karaktertömb, ami a játéktéret tárolja. A karakterek a következő
