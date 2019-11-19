@@ -28,10 +28,10 @@
 \BOOKMARK [2][-]{subsection.8.5}{playerTimer\137Tick\(\)}{section.8}% 28
 \BOOKMARK [2][-]{subsection.8.6}{enemyTimer\137Tick\(\)}{section.8}% 29
 \BOOKMARK [2][-]{subsection.8.7}{remainingTime\137Tick\(\)}{section.8}% 30
-\BOOKMARK [2][-]{subsection.8.8}{freezeGame\(\)}{section.8}% 31
-\BOOKMARK [2][-]{subsection.8.9}{resumeGame\(\)}{section.8}% 32
-\BOOKMARK [2][-]{subsection.8.10}{togglePauseScreen\(\)}{section.8}% 33
-\BOOKMARK [2][-]{subsection.8.11}{showGameOverScreen\(\)}{section.8}% 34
+\BOOKMARK [2][-]{subsection.8.8}{togglePauseScreen\(\)}{section.8}% 31
+\BOOKMARK [2][-]{subsection.8.9}{showGameOverScreen\(\)}{section.8}% 32
+\BOOKMARK [2][-]{subsection.8.10}{freezeGame\(\)}{section.8}% 33
+\BOOKMARK [2][-]{subsection.8.11}{resumeGame\(\)}{section.8}% 34
 \BOOKMARK [1][-]{section.9}{Settings UserControl}{}% 35
 \BOOKMARK [1][-]{section.10}{Credits UserControl}{}% 36
 \BOOKMARK [1][-]{section.11}{ImageProcessor oszt\341ly}{}% 37

@@ -224,25 +224,28 @@ Megrajzolja a pályát, az ellenfeleket és a játékost
 Billentyű lenyomásra értéket ad xMove és yMove-nak. Escape megnyomása esetén megjeleníti a pauseScreen(.visible).
 
 \subsection{playerTimer\_Tick()}
-A játékos mozgatását végzi el, kezeli a hozzá tartozó GameOverException-t
+A játékos mozgatását végzi el, kezeli a hozzá tartozó GameOverException-t.
 
 \subsection{enemyTimer\_Tick()}
-Az ellenfél mozgását valósítja meg, kezeli a hozzá tartozó GameOverException-t
+Az ellenfél mozgását valósítja meg, kezeli a hozzá tartozó GameOverException-t.
 
 \subsection{remainingTime\_Tick()}
 A hátralévő időt számolja stopwatch segítségével. Frissíti a pont, pályalefedettség, hátralévő idő kiíratásait. Ha a hátralévő idő eléri a 0-át meghívja a showGameOverScreen() függvényt. Ha a pályalefedettség eléri a 65-öt újra tölti a pályát az eddig elért pontszámmal.
 
-\subsection{freezeGame()}
-Leállítja az összes időzítőt.
-
-\subsection{resumeGame()}
-Elindítja az összes időzítőt.
 
 \subsection{togglePauseScreen()}
-Megjeleníti/Elrejti a pauseScreen-t(.visible).
+Megjeleníti/Elrejti a pauseScreen-t(.visible). Meghívja a freezeGame() metódust. Resume pictureBox-ra kattintva meghívja a resumeGame() metódust. Restart-ra kattintva újratölti a pályát.
+
 
 \subsection{showGameOverScreen()}
-Megjeleníti a GameOverScreen-t(.visible).
+Megjeleníti a GameOverScreen-t(.visible).Meghívja a freezeGame() metódust.Restart-ra kattintva újratölti a pályát. Kiírja az elért pontszámot.
+
+\subsection{freezeGame()}
+Segédfüggvény: leállítja az összes időzítőt.
+
+\subsection{resumeGame()}
+Segédfüggvény: elindítja az összes időzítőt.
+
 
 \section{Settings UserControl}
 Konstruktora megjeleníti a hozzá tartozó Control-okat. Továbbá .*MouseEnter() események esetén a fényerőt állítja a pictureBox Control-okon. .*MouseLeave() események esetén visszatölti az eredeti képet. Escape key, vagy Exit pictureBox megnyomásával visszatérünk a főmenübe
@@ -261,6 +264,8 @@ Statikus függvény ami segítségvel képek fényerejét lehet állítani, viss
   \item Az ellenfél darabokat hasít ki a játékos területéből ha ütközik azzal 
   \item Audio hozzáadása
   \item Egy scoreboard hozzáadása
+  \item Összes eltelt idő mérése
+  \item Pálya kitöltése esetén egyre nehezedő pályák
 \end{itemize}
 
 
