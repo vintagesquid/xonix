@@ -92,25 +92,6 @@ namespace progpara_xonix {
             }
         }
 
-        private void freezeGame() {
-            playerTimer.Stop();
-            enemyTimer.Stop();
-            remainingTime.Stop();
-            stopwatch.Stop();
-        }
-
-        private void togglePauseScreen() {
-            pauseScreenPanel.Visible = !pauseScreenPanel.Visible;
-            if (pauseScreenPanel.Visible) {
-                freezeGame();
-            } else {
-                playerTimer.Start();
-                enemyTimer.Start();
-                remainingTime.Start();
-                stopwatch.Start();
-            }
-
-        }
 
 
         private void playerTimer_Tick(object sender, EventArgs e) {
@@ -219,9 +200,20 @@ namespace progpara_xonix {
             load.Show();
         }
 
+        //
+        // pauseScreen
+        //
+        private void togglePauseScreen() {
+            pauseScreenPanel.Visible = !pauseScreenPanel.Visible;
+            if (pauseScreenPanel.Visible) {
+                freezeGame();
+            } else {
+                resumeGame();
+            }
+        }
 
         //
-        // GameOver screen
+        // gameOverScreen
         //
         private void showGameOverScreen() {
             pauseScreenPanel.Visible = true;
@@ -234,6 +226,22 @@ namespace progpara_xonix {
             timeLabel.Visible = true;
 
             freezeGame();
+        }
+        //
+        // 
+        //
+        private void freezeGame() {
+            playerTimer.Stop();
+            enemyTimer.Stop();
+            remainingTime.Stop();
+            stopwatch.Stop();
+        }
+
+        private void resumeGame() {
+            playerTimer.Start();
+            enemyTimer.Start();
+            remainingTime.Start();
+            stopwatch.Start();
         }
     }
 }
