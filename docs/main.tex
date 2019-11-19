@@ -1,5 +1,6 @@
 \documentclass[]{hitec}
 \usepackage{graphics}
+\usepackage{hyperref}
 
 %\usepackage{geometry}
 % \geometry{
@@ -184,10 +185,89 @@ Segédfüggvény a Fill-nek, hogy ki tudja könnyedén tölteni a player által
 közbezárt területet. A Drop függvény lefoglalja azt a területet, amiben az enemy
 tartózkodik, ugyanis azt a területet nem szabad lefoglalni.
 
-\section{MainMenu osztály}
+\subsection{mapCoverage()}
+Függvény, ami kiszámolja a player által lefoglalt terület és az összes terület hányadosát.
 
-\section{Settings osztály}
+\section{GameManager Form}
+Konstruktora létrehozza az ablakot és beállítja a szükséges feltételeket a futáshoz. Majd megjeleníti a főmenüt(UserControl).
 
-\section{StartGame osztály}
+\section{MainMenu UserControl}
+Konstruktora megjeleníti a hozzá tartozó Control-okat. Továbbá .*MouseEnter() események esetén a fényerőt állítja a pictureBox Control-okon. .*MouseLeave() események esetén visszatölti az eredeti képet. A .*Click() eseményekkor törli a megjelenített Controlt és megjenelíti a kívánt UserControl-t. Quit gombra kilép az alkalmazás.
+
+\section{SelectDifficulty UserControl}
+Konstruktora megjeleníti a hozzá tartozó Control-okat. A .*Click() eseményekkor difficulty-nek értéket ad és betölti a StartGame UserControl-t. Escape key megnyomásakor betölti a főmenüt. 
+
+\subsection{Változók}
+\begin{itemize}
+  \item difficulty: int tipusú érték, meghatározza az ellenfelek számát és sebességét
+\end{itemize}
+
+\section{StartGame UserControl}
+
+\subsection{Változók}
+\begin{itemize}
+  \item x, y: Hangya pozíciója
+  \item xMove, yMove: Hangya folyamatos mozgatásához
+  \item numberOfENemies: Ellenfelek száma
+  \item prevScore: A map újra rajzolása előtti pontszám
+  \item map: Grid típus
+  \item stopwatch: Az eltelt idő méréséhez
+\end{itemize}
+
+\subsection{Konstruktor}
+Paraméteres konstruktora átveszi a nehézségi szintet, és az eddig elért pontot, ha van. Betölti a Controlt, létrehozza a Grid példányt(map), majd elindítja a stopwatch-ot.
+
+\subsection{StartGamechar\_Paint()}
+Megrajzolja a pályát, az ellenfeleket és a játékost
+
+\subsection{StartGame\_PreviewKeyDown()}
+Billentyű lenyomásra értéket ad xMove és yMove-nak. Escape megnyomása esetén megjeleníti a pauseScreen(.visible).
+
+\subsection{playerTimer\_Tick()}
+A játékos mozgatását végzi el, kezeli a hozzá tartozó GameOverException-t
+
+\subsection{enemyTimer\_Tick()}
+Az ellenfél mozgását valósítja meg, kezeli a hozzá tartozó GameOverException-t
+
+\subsection{remainingTime\_Tick()}
+A hátralévő időt számolja stopwatch segítségével. Frissíti a pont, pályalefedettség, hátralévő idő kiíratásait. Ha a hátralévő idő eléri a 0-át meghívja a showGameOverScreen() függvényt. Ha a pályalefedettség eléri a 65-öt újra tölti a pályát az eddig elért pontszámmal.
+
+\subsection{freezeGame()}
+Leállítja az összes időzítőt.
+
+\subsection{resumeGame()}
+Elindítja az összes időzítőt.
+
+\subsection{togglePauseScreen()}
+Megjeleníti/Elrejti a pauseScreen-t(.visible).
+
+\subsection{showGameOverScreen()}
+Megjeleníti a GameOverScreen-t(.visible).
+
+\section{Settings UserControl}
+Konstruktora megjeleníti a hozzá tartozó Control-okat. Továbbá .*MouseEnter() események esetén a fényerőt állítja a pictureBox Control-okon. .*MouseLeave() események esetén visszatölti az eredeti képet. Escape key, vagy Exit pictureBox megnyomásával visszatérünk a főmenübe
+
+\section{Credits UserControl}
+Konstruktora megjeleníti a hozzá tartozó Control-okat. Továbbá .*MouseEnter() események esetén a fényerőt állítja a pictureBox Control-okon. .*MouseLeave() események esetén visszatölti az eredeti képet.
+
+\section{ImageProcessor osztály}
+
+\subsection{AdjustBrightness()}
+Statikus függvény ami segítségvel képek fényerejét lehet állítani, visszatérési érték típusa bitmap, Egy Image és egy float(szorzó) típust vár paraméterül.
+
+\section{Tovább fejlesztési lehetőségek}
+\begin{itemize}
+  \item Felbontások kezelése
+  \item Az ellenfél darabokat hasít ki a játékos területéből ha ütközik azzal 
+  \item Audio hozzáadása
+  \item Egy scoreboard hozzáadása
+\end{itemize}
+
+
+
+\section{Felhasznált források}
+\begin{itemize}
+  \item \href{http://csharphelper.com/blog/2014/10/use-an-imageattributes-object-to-adjust-an-images-brightness-in-c/}{ImageProcessor.AdjustBrightness()}
+\end{itemize}
 
 \end{document}
